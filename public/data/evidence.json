@@ -1,0 +1,188 @@
+{
+  "navy": [
+    {
+      "type": "Video",
+      "title": "FLIR1",
+      "caption": "In November 2004, a Navy infrared camera tracked a bright spot between two vertical bars. Watch how its outline changes as the crew adjusts the magnification.",
+      "credit": "Courtesy video, Naval Air Systems Command via DVIDS",
+      "url": "https://www.dvidshub.net/video/955825/flir-uap",
+      "image": "evidence/navy-flir1.jpg"
+    },
+    {
+      "type": "Video",
+      "title": "Gimbal",
+      "caption": "A bright oval appears to rotate above a bank of clouds. Listen for the Navy crew’s reaction near the end of this January 2015 recording.",
+      "credit": "Courtesy video, Naval Air Systems Command via DVIDS",
+      "url": "https://www.dvidshub.net/video/956955/gimbal-uap",
+      "image": "evidence/navy-gimbal.jpg"
+    },
+    {
+      "type": "Video",
+      "title": "GoFast",
+      "caption": "A small object appears to race over the Atlantic off Florida. A 2025 Pentagon analysis placed it about 13,000 feet above the water and found no unusual speed.",
+      "credit": "Courtesy video, Naval Air Systems Command via DVIDS",
+      "url": "https://www.dvidshub.net/video/956683/gofast-uap",
+      "image": "evidence/navy-gofast.jpg"
+    }
+  ],
+  "case-aguadilla": [
+    {
+      "type": "Video",
+      "title": "The infrared recording",
+      "caption": "Watch the dark speck near the crosshairs about 30 seconds into the recording. Two objects briefly come into view.",
+      "credit": "U.S. Customs and Border Protection via DVIDS",
+      "url": "https://www.dvidshub.net/video/944204/puerto-rico-objects",
+      "image": "evidence/aguadilla-video.jpg"
+    },
+    {
+      "type": "Still",
+      "title": "One speck becomes two",
+      "caption": "Compare the view at 5 seconds, 33 seconds and 2 minutes 37 seconds. As the aircraft climbs, the camera looks down more steeply and the gap becomes clearer.",
+      "credit": "U.S. Customs and Border Protection · AARO, figure 3",
+      "url": "https://catalog.archives.gov/medialz/electronic-records/rg-615/493468580/10_Puerto_Rico_UAP_CR.pdf#page=4",
+      "image": "evidence/aguadilla-pair.jpg"
+    },
+    {
+      "type": "Video",
+      "title": "Flight path reconstruction",
+      "caption": "AARO pairs the recording with an overhead model. Follow the aircraft’s wide turn and the short, nearly straight path investigators estimated for the objects.",
+      "credit": "All-domain Anomaly Resolution Office via DVIDS",
+      "url": "https://www.dvidshub.net/video/955936/2013-puerto-rico-object-reconstruction",
+      "image": "evidence/aguadilla-reconstruction.jpg"
+    }
+  ],
+  "case-etna": [
+    {
+      "type": "Video",
+      "title": "The eruption in infrared",
+      "caption": "A U.S. Air Force drone captured over 12 minutes of the eruption from the Mediterranean. The small object is visible for about four and a half minutes.",
+      "credit": "U.S. Air Force via DVIDS",
+      "url": "https://www.dvidshub.net/video/944201/mt-etna-object",
+      "image": "evidence/etna-video.jpg"
+    },
+    {
+      "type": "Still",
+      "title": "In front of the plume",
+      "caption": "AARO showed this frame at a Senate hearing in 2024. Analysts compared the brightness of the object with nearby pixels to test whether ash obscured it.",
+      "credit": "AARO · Senate hearing, slide 6",
+      "url": "https://catalog.archives.gov/medialz/electronic-records/rg-615/493468580/09_Open_Hearing_Slides.pdf#page=6",
+      "image": "evidence/etna-hearing.jpg"
+    }
+  ],
+  "case-eglin": [
+    {
+      "type": "Still",
+      "title": "Two views of one contact",
+      "caption": "The infrared image above shows a bright lower half. In visible light below, the object looks almost entirely dark. The pilot’s video recorder was out of service.",
+      "credit": "AARO · Eglin case report, figures 1A and 1B",
+      "url": "https://catalog.archives.gov/medialz/electronic-records/rg-615/493468580/018_Eglin.pdf#page=5",
+      "image": "evidence/eglin-sensors.jpg"
+    },
+    {
+      "type": "Document",
+      "title": "The pilot’s sketch",
+      "caption": "The pilot drew a rounded base, tapered sides and an orange-red strip. The strip is missing from both sensor images.",
+      "credit": "U.S. military pilot · AARO, figure 2",
+      "url": "https://catalog.archives.gov/medialz/electronic-records/rg-615/493468580/018_Eglin.pdf#page=6",
+      "image": "evidence/eglin-sketch.jpg"
+    }
+  ],
+  "case-gallup": [
+    {
+      "type": "Document",
+      "title": "Checking the pilot’s view",
+      "caption": "At 35,000 feet, the pilot could see beyond the horizon at Gallup. AARO estimated the reported direction at 63.3° from north, close to the predicted flare direction of 65.6°.",
+      "credit": "AARO · Satellite flaring study, table 4",
+      "url": "https://catalog.archives.gov/medialz/electronic-records/rg-615/493468580/027_Satellite_Flaring_Paper.pdf#page=15",
+      "image": "evidence/gallup-table.jpg"
+    },
+    {
+      "type": "Photo",
+      "title": "Comparison from Nebraska",
+      "caption": "AARO photographed Starlink flares near Sidney, Nebraska, on March 11, 2024. The ten-second exposure turns moving lights into streaks. The Gallup pilot supplied only a description.",
+      "credit": "AARO · Satellite flaring study, figure 8",
+      "url": "https://catalog.archives.gov/medialz/electronic-records/rg-615/493468580/027_Satellite_Flaring_Paper.pdf#page=6",
+      "image": "evidence/gallup-comparison.jpg"
+    }
+  ],
+  "case-los-angeles": [
+    {
+      "type": "Document",
+      "title": "Marshall’s memo to Roosevelt",
+      "caption": "On February 26, 1942, Gen. George Marshall told the president that no bombs had fallen and no planes had been shot down. His last paragraph offers an early theory while the investigation was still open.",
+      "credit": "U.S. War Department · Office of the Chief of Staff · 1942",
+      "url": "https://www.militarymuseum.org/Resources/Marshall_Roosevelt_LA.gif",
+      "image": "evidence/los-angeles-memo.gif"
+    }
+  ],
+  "case-harare": [
+    {
+      "type": "Document",
+      "title": "Rotating lights over Harare",
+      "caption": "On page 2, a redacted CIA report describes lights changing color as the object climbed out of view. The report leaves open whether radar tracked it.",
+      "credit": "Central Intelligence Agency · CIA-UAP-017 · p. 2",
+      "url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-017_Placement_on_High_Alert_Due_to_Perceived_Aggressive_Foreign_Posturing.pdf#page=2",
+      "image": "evidence/harare-report.jpg"
+    }
+  ],
+  "case-kazakhstan": [
+    {
+      "type": "Document",
+      "title": "The crew’s account from the cockpit",
+      "caption": "The crew described watching the light for about 40 minutes. In the last paragraph, the U.S. embassy in Dushanbe declined to draw a conclusion.",
+      "credit": "U.S. Department of State · 94 DUSHANBE 259 · p. 2",
+      "url": "https://www.war.gov/medialink/ufo/release_1/dos-uap-d2-cable-2-kazakhstan-january-1994.pdf#page=2",
+      "image": "evidence/kazakhstan-cable.jpg"
+    }
+  ],
+  "case-wewak": [
+    {
+      "type": "Document",
+      "title": "A radar report over Angoram",
+      "caption": "The U.S. embassy relayed a pilot’s account of a fast radar contact after takeoff from Wewak. The cable also records uncertainty about which way the aircraft flew.",
+      "credit": "U.S. Department of State · 85 PORT MORESBY 199 · p. 2",
+      "url": "https://www.war.gov/medialink/ufo/release_1/dos-uap-d1-cable-1-papua-new-guinea-january-1985.pdf#page=2",
+      "image": "evidence/wewak-cable.jpg"
+    }
+  ],
+  "case-fort-carson": [
+    {
+      "type": "Diagram",
+      "title": "FBI reconstruction of the Cheyenne Mountain sighting",
+      "caption": "Working from a witness’s description, an FBI forensic artist reconstructed the view of a bright shape above the ridge.",
+      "credit": "Federal Bureau of Investigation · FBI-UAP-D003",
+      "url": "https://www.war.gov/medialink/ufo/061226/release_03/documents/FBI-UAP-D003_Digital-Rendering_Unresolved-UAP-Report_ColoradoSprings_2022.pdf",
+      "image": "evidence/fort-carson-reconstruction.jpg"
+    }
+  ],
+  "case-rendlesham": [
+    {
+      "type": "Document",
+      "title": "Unexplained lights",
+      "caption": "The first paragraph of a January 1981 Air Force memo records why the patrol left RAF Woodbridge. The airmen thought a plane might have crashed beyond the gate.",
+      "credit": "U.S. Air Force · 81st Combat Support Group via Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Halt_Memorandum.jpg",
+      "image": "evidence/rendlesham-memo.jpg"
+    }
+  ],
+  "case-belgium": [
+    {
+      "type": "Document",
+      "title": "Did British radar pick it up?",
+      "caption": "In November 1996, Parliament asked what the UK knew about the Belgian scramble. The defence minister reported no evidence of contacts on Britain’s radar network.",
+      "credit": "Hansard · Contains Parliamentary information licensed under the Open Parliament Licence v3.0.",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1996/nov/11/unidentified-flying-objects#S6CV0285P0_19961111_CWA_145",
+      "image": "evidence/belgium-hansard.jpg"
+    }
+  ],
+  "case-cosford": [
+    {
+      "type": "Document",
+      "title": "Replaying the radar tapes",
+      "caption": "In its 2009 briefing, The National Archives describes how more than 30 reports in six hours led the Ministry of Defence to request a second look at the RAF recordings.",
+      "credit": "The National Archives · August 2009 transcript, page 4 · OGL v3.0",
+      "url": "https://cdn.nationalarchives.gov.uk/documents/ufo-transcript-aug-09.pdf#page=4",
+      "image": "evidence/cosford-briefing.jpg"
+    }
+  ]
+}

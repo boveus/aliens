@@ -1,7 +1,38 @@
 {
-  "name": "aliens",
+  "name": "aliens-observatory",
+  "version": "1.0.0",
+  "type": "module",
   "private": true,
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "build": "npm run check && vite build && node scripts/notices.mjs",
+    "preview": "vite preview",
+    "refresh": "node scripts/refresh.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
   "dependencies": {
-    "chart.js": "^2.6.0"
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@js-temporal/polyfill": "^0.5.1",
+    "astronomy-engine": "^2.1.19",
+    "d3": "^7.9.2",
+    "lucide": "^1.96.0",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/topojson-client": "^3.1.5",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "us-atlas": "^3.0.1",
+    "vite": "^8.4.6",
+    "world-atlas": "^2.0.2"
   }
 }
