@@ -32,7 +32,21 @@ npm run test:browser
 
 The browser tests start a temporary Vite preview of `dist/` under `/aliens/`. They use installed Chrome on macOS. On Linux or Windows, install Chromium first with `npx playwright install chromium`. Linux hosts may also need the dependencies installed by `npx playwright install --with-deps chromium`. Run `npm run preview` to inspect the build yourself.
 
-## Publish manually to GitHub Pages
+## Publish a release
+
+The observatory and photography gallery share a domain. The [photography deployment](https://github.com/boveus/blog/blob/master/.github/workflows/deploy.yml) serves the gallery at the root and builds one tested observatory commit into `dist/aliens/`. Both deployments use the same Vite base. The domain and its DNS records stay with the photography site.
+
+1. Test the new observatory commit using the standalone deployment below.
+2. In the photography deployment, set `ref` under **Check out the Aliens release** to the full SHA of that tested commit. Pushing the workflow change to `boveus/blog` on `master` deploys both sites. Subsequent gallery updates keep using that exact observatory version.
+3. Check the [photography deployment run](https://github.com/boveus/blog/actions/workflows/deploy.yml) and confirm the gallery still loads at the root. Run the following command from this repository to check the observatory on the custom domain.
+
+```sh
+BASE_URL=https://brandonsstewart.com/aliens/ npm run test:browser
+```
+
+To roll back the custom-domain version, restore the previous observatory SHA in the photography workflow and redeploy. No change to gallery routes or domain settings is required.
+
+### Standalone GitHub Pages deployment
 
 1. Push the tested commit to `master` on [boveus/aliens](https://github.com/boveus/aliens). The [workflow file](.github/workflows/pages.yml) must be on the default branch. A push alone does not publish anything.
 2. Once, open [Settings → Pages](https://github.com/boveus/aliens/settings/pages). Under **Build and deployment**, set **Source** to **GitHub Actions**. If Actions are disabled, enable the repository’s [Actions](https://github.com/boveus/aliens/actions) first.
