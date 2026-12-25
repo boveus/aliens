@@ -10,6 +10,10 @@ export type Sighting = {
   time: string | null
   zone?: string
   shape: string
+  phenomena?: string[]
+  assessment?: string
+  reference?: string
+  note?: string
   url: string
 }
 export type Case = Sighting & {
@@ -35,9 +39,35 @@ export type Filters = {
   country: string
   source: string
   shape: string
+  phenomenon: string
   start: number
   end: number
   day: string
+}
+export const shapes = [
+  'Circle',
+  'Sphere',
+  'Disc',
+  'Oval',
+  'Triangle',
+  'Cone',
+  'Cigar',
+  'Rectangle',
+  'Diamond',
+  'Irregular',
+  'Unknown',
+]
+export const phenomena = ['Light', 'Formation', 'Fireball', 'Flash', 'Trail', 'Hovering', 'Sound']
+export function primaryTag(r: Sighting) {
+  if (r.shape !== 'Unknown') return r.shape
+  // Prefer a more specific phenomenon when a generic light is also reported.
+  return r.phenomena?.find((tag) => tag !== 'Light') ?? r.phenomena?.[0] ?? 'Unknown'
+}
+export const tagLabel = (tag: string) =>
+  tag === 'Cigar' ? 'Cigar / cylinder' : tag === 'Unknown' ? 'Unspecified' : tag
+export function tagSummary(r: Sighting) {
+  const count = Number(r.shape !== 'Unknown') + (r.phenomena?.length ?? 0)
+  return tagLabel(primaryTag(r)) + (count > 1 ? ' +' + (count - 1) : '')
 }
 export const mapped = (r: Sighting): r is Sighting & { lat: number; lon: number } =>
   Number.isFinite(r.lat) && Number.isFinite(r.lon)
@@ -62,9 +92,13 @@ export function indexText(r: Sighting) {
       r.region,
       r.country,
       r.source,
-      r.shape,
+      tagLabel(r.shape),
+      r.phenomena?.join(' '),
+      r.reference,
+      r.note,
+      r.assessment,
       r.date,
-      isCase(r) ? [r.title, r.summary, r.evidence, r.assessment].join(' ') : '',
+      isCase(r) ? [r.title, r.summary, r.evidence, r.status].join(' ') : '',
     ].join(' '),
   )
 }
@@ -80,6 +114,7 @@ export function matches(r: Sighting, text: string, f: Filters, words: string[]) 
     (!f.country || f.country === r.country) &&
     (!f.source || f.source === r.source) &&
     (!f.shape || f.shape === r.shape) &&
+    (!f.phenomenon || !!r.phenomena?.includes(f.phenomenon)) &&
     (!f.day || f.day === r.date) &&
     words.every((w) => text.includes(w))
   )

@@ -1,0 +1,8 @@
+[
+  { "name": "archive", "accounts": "descriptions", "prefix": "mod-" },
+  { "name": "early" },
+  { "name": "spain" },
+  { "name": "historical", "accounts": "historical-descriptions", "prefix": "tna-" },
+  { "name": "modern", "accounts": "modern-descriptions" },
+  { "name": "gep", "accounts": "gep-descriptions", "language": "de" }
+]

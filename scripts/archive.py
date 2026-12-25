@@ -10,6 +10,8 @@ import subprocess
 import unicodedata
 from zipfile import ZipFile
 
+from appearance import classify
+
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache/archive"
 OUTPUT = Path(os.getenv("ALIENS_DATA_DIR", ROOT / "public/data"))
@@ -310,23 +312,6 @@ def blue_book(gaz, skipped):
                      f"https://catalog.archives.gov/id/{naid}")
 
 
-# Literal description tags, not identifications or government classifications.
-TAGS = [
-    ("Triangle", r"triang(?:le|ular)|pyramid"),
-    ("Disc", r"disc\b|discs\b|disk|saucer"),
-    ("Oval", r"oval|ellip|egg.shaped"),
-    ("Cigar", r"cigar|cylind|tube.shaped"),
-    ("Diamond", r"diamond"),
-    ("Rectangle", r"rectang|square|oblong"),
-    ("Fireball", r"fireball|ball[s]? of fire"),
-    ("Sphere", r"spher|orb\b|orbs\b|balls?\b|globe"),
-    ("Circle", r"circl|circul|round\b"),
-    ("Formation", r"formation|v.shaped"),
-    ("Light", r"lights?\b|glow|flash"),
-]
-PATTERNS = [(tag, re.compile(r"\b(?:" + pattern + ")", re.I)) for tag, pattern in TAGS]
-
-
 def uk_date(text, year):
     # Preserve only the precision shared by every date in a reported range.
     if text == "3-4 Jan 09":
@@ -358,9 +343,12 @@ def ministry(gaz, skipped, descriptions):
                 cc = "GG"
             identifier = f"mod-{year}-{page:02d}-{row:02d}"
             descriptions[identifier] = summary
-            tag = next((label for label, pat in PATTERNS if pat.search(summary)), "Unknown")
-            yield record(gaz, identifier, MOD, place, region, cc, "", when, time, tag,
-                         f"{url}#page={page}")
+            shape, phenomena = classify(summary)
+            result = record(gaz, identifier, MOD, place, region, cc, "", when, time, shape,
+                            f"{url}#page={page}")
+            if phenomena:
+                result["phenomena"] = phenomena
+            yield result
 
 
 def validate(rows, descriptions):

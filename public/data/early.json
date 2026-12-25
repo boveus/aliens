@@ -1,0 +1,47 @@
+[
+  {
+    "id": "tna-air-14-2800",
+    "date": "1943-12",
+    "place": "RAF 115 Squadron",
+    "region": "Location unrecorded",
+    "country": "Unknown",
+    "time": null,
+    "lat": null,
+    "lon": null,
+    "shape": "Unknown",
+    "source": "UK National Archives",
+    "reference": "AIR 14/2800",
+    "note": "The UK National Archives groups reports of unusual night phenomena by aircrews of RAF Bomber Command’s 115 Squadron in this file. The guide gives a month for the reports and no precise location.",
+    "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2009-research-guide.pdf#page=2"
+  },
+  {
+    "id": "airspace-rhine-1944",
+    "date": "1944-11",
+    "place": "Rhine valley",
+    "region": "North of Strasbourg",
+    "country": "Unknown",
+    "time": null,
+    "lat": null,
+    "lon": null,
+    "shape": "Unknown",
+    "phenomena": ["Light"],
+    "source": "Smithsonian Air & Space",
+    "note": "A Beaufighter crew on night patrol reported a group of orange lights moving rapidly beside the plane. The lights vanished during a turn and appeared again farther away. Neither airborne nor ground radar showed a nearby contact. The crew called the lights “foo fighters.”",
+    "url": "https://www.smithsonianmag.com/air-space-magazine/what-were-mysterious-foo-fighters-sighted-ww2-night-flyers-180959847/"
+  },
+  {
+    "id": "sweden-kolmjarv-1946",
+    "date": "1946-07-19",
+    "place": "Lake Kölmjärv",
+    "region": "Norrbotten",
+    "country": "Sweden",
+    "time": "11:45",
+    "lat": null,
+    "lon": null,
+    "shape": "Unknown",
+    "source": "UFO-Sverige",
+    "phenomena": ["Sound"],
+    "note": "Witnesses near the lake described a buzzing sound and a grey object followed by a plume of water. A report reached Sweden’s defence staff that evening. The sighting was part of the 1946 wave of reports known as “ghost rockets.”",
+    "url": "https://www.ufo.se/images/UFO/pdf/Spkrakterna1946_GJ.pdf#page=21"
+  }
+]

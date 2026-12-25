@@ -4,12 +4,14 @@ Brandon Stewart’s original 2018 Rails experiment grew into an interactive atla
 
 ## Explore
 
-- **Explorer** draws reports over shaded terrain. Select a point or cluster, press `/` to search, filter by source, shape, place or date, and play a range of years. The timeline skips years without matching records during playback. The Layers menu adds detected fireballs and launch sites by UTC year. Share a report with its link button.
+- **Explorer** draws reports over shaded terrain. Select a point or cluster, press `/` to search, filter by source, shape, phenomenon, place or date, and play a range of years. The timeline skips years without matching records during playback. The Layers menu adds detected fireballs and launch sites by UTC year. Share a report with its link button.
 - **Case files** brings together 12 investigations. Each separates what was observed from what investigators concluded. **Evidence** shows public documents, photographs, sensor views and previews for six officially hosted videos.
-- **Analytics** uses the explorer’s filters. Select a place, date, source or shape to see the matching records on the map.
+- **Analytics** uses the explorer’s filters. Select a year, place, date, source, shape or phenomenon to see matching records. The source chart shows which years each collection covers.
 - **What did I see?** reconstructs the local sky and compares the time and place with recorded events. Try [Blairgowrie at 00:10 on New Year’s Day 2009](https://boveus.github.io/aliens/#id=mod-2009-01-15) and select **Reconstruct this sky**. Or start with [the Inspiration4 launch](https://boveus.github.io/aliens/#view=sky).
 
-The new archive contains 12,997 dated US and UK records plus 12 featured cases. Of the 13,009 entries, 7,503 have an approximate map position. Some events generated multiple reports. Coverage varies by place and time. A gap in the archive cannot establish what appeared in the sky.
+Explore [15,334 records](https://brandonsstewart.com/aliens/) covering every year from 1942 to 2026. The [source guide](docs/sources.md) breaks down 15,322 archive entries and 12 featured investigations. Of these, 9,253 have approximate map locations and 2,493 have enough timing and location information for sky reconstruction. Several early years have only one record. Some events generated multiple reports.
+
+Use **Shape** for an object's geometry and **Phenomenon** for what was seen or heard. For example, [triangular objects reported hovering](https://brandonsstewart.com/aliens/#shape=Triangle&phenomenon=Hovering) differ from [lights in formation](https://brandonsstewart.com/aliens/#phenomenon=Formation&q=light). To find the 118 observations the GEP research group classified as unidentified, [search that collection](https://brandonsstewart.com/aliens/#source=GEP&q=unidentified).
 
 ## Run locally
 
@@ -34,39 +36,31 @@ The browser tests start a temporary Vite preview of `dist/` under `/aliens/`. Th
 
 ## Publish a release
 
-The observatory and photography gallery share a domain. The [photography deployment](https://github.com/boveus/blog/blob/master/.github/workflows/deploy.yml) serves the gallery at the root and builds one tested observatory commit into `dist/aliens/`. Both deployments use the same Vite base. The domain and its DNS records stay with the photography site.
+The two sites share one manual release. **Push your tested commit to `master` and run [Publish observatory](https://github.com/boveus/aliens/actions/workflows/pages.yml) on `master`.** A push by itself leaves the live versions alone. The Pages source is already configured for GitHub Actions.
 
-1. Test the new observatory commit using the standalone deployment below.
-2. In the photography deployment, set `ref` under **Check out the Aliens release** to the full SHA of that tested commit. Pushing the workflow change to `boveus/blog` on `master` deploys both sites. Subsequent gallery updates keep using that exact observatory version.
-3. Check the [photography deployment run](https://github.com/boveus/blog/actions/workflows/deploy.yml) and confirm the gallery still loads at the root. Run the following command from this repository to check the observatory on the custom domain.
+1. Choose **Run workflow** → **master** → **Run workflow**. The [workflow](.github/workflows/pages.yml) runs the tests and builds the site, verifies the desktop and mobile views, then publishes to [the standalone site](https://boveus.github.io/aliens/). Wait for both jobs to succeed.
+2. The [photography workflow](https://github.com/boveus/blog/blob/master/.github/workflows/deploy.yml) checks successful manual releases every 15 minutes. It takes the commit SHA from the successful run, rebuilds that revision and serves it at [brandonsstewart.com/aliens/](https://brandonsstewart.com/aliens/). The gallery owns the root domain, DNS and CNAME. Routine releases need no gallery edits, shared personal token or DNS changes.
+3. To confirm the update, compare `aliens.sha` in [the live release marker](https://brandonsstewart.com/site-releases.json) with the successful run’s commit. The [domain workflow history](https://github.com/boveus/blog/actions/workflows/deploy.yml) shows scheduled checks and deployments. A scheduled run with unchanged versions skips the build.
 
-```sh
-BASE_URL=https://brandonsstewart.com/aliens/ npm run test:browser
-```
+GitHub [can delay scheduled runs and disables public schedules after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Allow time for the check and deployment. If the schedule is disabled, re-enable **Deploy to GitHub Pages** under the photography repository’s Actions tab. A manual run of that workflow can also pick up the current releases immediately.
 
-To roll back the custom-domain version, restore the previous observatory SHA in the photography workflow and redeploy. No change to gallery routes or domain settings is required.
+For a rollback, revert the unwanted change in Aliens, push to `master` and start a **new** Publish observatory run. The domain keeps the highest published run number, so rerunning an older job cannot roll it back. Failed builds and unpublished commits do not advance the domain marker.
 
-### Standalone GitHub Pages deployment
-
-1. Push the tested commit to `master` on [boveus/aliens](https://github.com/boveus/aliens). The [workflow file](.github/workflows/pages.yml) must be on the default branch. A push alone does not publish anything.
-2. Once, open [Settings → Pages](https://github.com/boveus/aliens/settings/pages). Under **Build and deployment**, set **Source** to **GitHub Actions**. If Actions are disabled, enable the repository’s [Actions](https://github.com/boveus/aliens/actions) first.
-3. Open [Actions → Publish observatory](https://github.com/boveus/aliens/actions/workflows/pages.yml), select **Run workflow**, choose **master**, then **Run workflow**. Approve the `github-pages` environment if the repository requires reviewers.
-4. Wait for **check** and **publish** to turn green. The workflow installs locked dependencies, checks data and calculations, builds, runs desktop and mobile Chromium tests, and deploys only `dist/`. A failed pre-deployment check leaves the previous site online. The last step checks the published archive metadata.
-5. Open [the published site](https://boveus.github.io/aliens/). Verify the live release with the same browser suite.
+To check a live release, run the tests from the matching commit.
 
 ```sh
 BASE_URL=https://boveus.github.io/aliens/ npm run test:browser
+BASE_URL=https://brandonsstewart.com/aliens/ npm run test:browser
 ```
 
-For a rollback, revert the faulty commit on `master` with `git revert <commit>`, push the revert and run **Publish observatory** again. To take the first release offline, use **Unpublish site** in Pages settings. The last workflow step runs after deployment, so check the live site if that step alone fails.
-
-See GitHub’s [custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [manual run instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
+For a fresh repository, set **Settings → Pages → Source** to **GitHub Actions** and enable Actions before publishing. See the [custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [manual run instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
 
 ## Data maintenance and attribution
 
-Use [the manual refresh guide](docs/refresh.md) for the optional Python environment, downloads, validation and change report. `npm run refresh -- --dry-run` previews an update. Review the results before installing the snapshot and publishing. Builds always read the committed files. There is no scheduled import or automatic release.
+Use [the manual refresh guide](docs/refresh.md) for the optional Python environment, downloads, validation and change report. `npm run refresh -- --dry-run` previews an update. Review the results before installing the snapshot and publishing. Builds always read the committed files. Source imports and observatory releases remain manual. The domain follows successful releases.
 
-- [Archive coverage, omissions, geographic matching and licensing](docs/archive.md)
+- [Collection coverage, sources, licenses and the shape and phenomenon vocabulary](docs/sources.md)
+- [Project Blue Book and UK Ministry of Defence data](docs/archive.md)
 - [Case selection, source links and release dates](docs/cases.md)
 - [Evidence sources, image credits and reuse terms](docs/evidence.md)
 - [Astronomy, city lookup, launch and fireball catalogs](docs/sky.md)

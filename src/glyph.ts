@@ -46,6 +46,10 @@ const art: Record<string, [string, string]> = {
     '#90d5ff',
     '<path d="M10 24c3-5 3-13 11-11s13-6 17 2-3 10 1 15-7 10-14 8-10 6-12-2S5 30 10 24Z"/><path d="M16 23q6-6 10-5t6-1"/>',
   ],
+  Flash: ['#ffe49c', '<path d="M30 5L11 28h13l-4 19 21-26H27Z"/>'],
+  Trail: ['#a5d7ff', '<circle cx="36" cy="15" r="5"/><path d="M10 41l21-21M8 32l15-15M19 43l13-13"/>'],
+  Hovering: ['#83e6cf', '<ellipse cx="26" cy="20" rx="16" ry="6"/><path d="M12 33h28M19 39h14"/>'],
+  Sound: ['#bdaaff', '<path d="M7 23v6m6-12v18m6-25v32m7-25v18m7-21v24m6-18v12m6-9v6"/>'],
   Unknown: [
     '#91aebb',
     '<circle cx="26" cy="26" r="15" stroke-dasharray="3 5"/><path d="M21 23a5.4 5.4 0 1 1 8 4.3Q26 29 26 31m0 4h.1"/>',

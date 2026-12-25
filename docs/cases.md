@@ -18,6 +18,15 @@ The map locates the report approximately. A marker may refer to a witness’s to
 
 Dates reflect the precision available for the event. Times use the local clock at the observation site. The Gallup pilot reported an approximate time. Sky reconstruction there shows the view from the ground, and the linked analysis accounts for the pilot’s altitude. For Fort Carson, the sighting was at 09:35. The later solar calculation in the same file refers to 09:45.
 
+### Reported appearance
+
+The `shape` field describes the reported outline of an individual object. `Unknown` means the account does not establish one. The optional `phenomena` list records observed features such as a light, a trail or a sound. A single report can carry several of these tags. A missing tag leaves the feature unconfirmed.
+
+- The [Mount Etna report](https://www.aaro.mil/Portals/136/PDFs/case_resolution_reports/Mt-Etna-Object.pdf#page=1) distinguishes a round appearance from the later assessment of a sphere. The archive records the observed outline as `Circle`.
+- The [Belgian briefing](https://cdn.nationalarchives.gov.uk/documents/ufo-transcript-aug-09.pdf#page=3) describes illuminated triangular objects. At [Eglin](https://www.aaro.mil/Portals/136/PDFs/case_resolution_reports/Case_Resolution_of_Eglin_UAP_2_508_.pdf#page=1), the pilot reported a formation of four radar contacts. The cone description applies to the one object seen visually.
+- The [Wewak cable](https://www.war.gov/medialink/ufo/release_1/dos-uap-d1-cable-1-papua-new-guinea-january-1985.pdf) combines accounts of light, trails and noise. The tags identify observations across the file without implying they came from a single object.
+- [Harare](https://www.war.gov/medialink/ufo/061226/release_03/documents/CIA-UAP-017_Placement_on_High_Alert_Due_to_Perceived_Aggressive_Foreign_Posturing.pdf#page=2) and [Fort Carson](https://www.war.gov/medialink/ufo/061226/release_03/documents/ICA-UAP-D001_Analysis_Colorado-Springs-UAP-Incident.pdf#page=3) both describe an apparently stationary object aloft. The `Hovering` tag describes its apparent motion without drawing conclusions about propulsion.
+
 ## Sources and credits
 
 - **U.S. records.** The linked federal histories, [AARO studies](https://www.aaro.mil/UAP-Cases/UAP-Case-Resolution-Reports/) and [released government files](https://www.war.gov/UFO/) provide the underlying observations and assessments. See the [evidence library](evidence.md) for the provenance of sensor views, diagrams, photographs and document images.
@@ -38,5 +47,5 @@ Dates reflect the precision available for the event. Times use the local clock a
 
 1. Select a source that allows public reuse. Check the government record directly and record the agency, incident date, source link and any relevant page number. Record the release date separately here.
 2. Search the archive and featured cases for an existing entry. Reuse its stable ID where possible. Attach additional sources to the same case. Exclude witness identifiers.
-3. Update `public/data/cases.json` by hand. Use a stable `case-` ID, an original short summary, an evidence paragraph and a separate assessment. Indicate uncertainty in the prose. Keep unknown times and coordinates null, and leave month-only dates as `YYYY-MM`.
+3. Update `public/data/cases.json` by hand. Use a stable `case-` ID, an original short summary, an evidence paragraph and a separate assessment. Indicate uncertainty in the prose. Keep unknown times and coordinates null, and leave month-only dates as `YYYY-MM`. Choose a shape and any supported phenomena from the [archive vocabulary](../src/model.ts), preserving the listed order and omitting empty lists.
 4. Check links and licensing again. Open the case from the list and its shared link. Check the mapped location when present and confirm that an incomplete date cannot trigger a precise reconstruction. Run the project checks and review the data diff before publishing.

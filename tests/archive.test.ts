@@ -3,7 +3,19 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
-import { dateText, mapped, validTime, type Case, type Sighting } from '../src/model.ts'
+import catalogs from '../src/catalogs.json' with { type: 'json' }
+import {
+  dateText,
+  mapped,
+  validTime,
+  year,
+  shapes,
+  phenomena,
+  indexText,
+  matches,
+  type Case,
+  type Sighting,
+} from '../src/model.ts'
 import type { EventSnapshot, PlaceSnapshot, StarRow } from '../src/sky-core.ts'
 
 const published = fileURLToPath(new URL('../public/data', import.meta.url))
@@ -13,8 +25,23 @@ function load<T>(name: string): T {
   assert.ok(!/nuforc|herokuapp|kaggle\.com/i.test(text), 'Unexpected legacy reference in ' + name)
   return JSON.parse(text)
 }
-const archive = load<Sighting[]>('archive')
-const descriptions = load<Record<string, string>>('descriptions')
+type Credit = { license: string; notice: string; credit: string }
+type Notes = Record<string, string>
+const descriptions: Notes = {}
+const archive = catalogs.flatMap(({ name, accounts, prefix }) => {
+  const input = load<Sighting[] | (Credit & { records: Sighting[] })>(name)
+  const records = Array.isArray(input) ? input : input.records
+  if (accounts) {
+    const file = load<Notes | (Credit & { descriptions: Notes })>(accounts)
+    const notes = typeof file.descriptions === 'object' ? file.descriptions : (file as Notes)
+    const ids = new Set(records.map((r) => r.id))
+    for (const [id, note] of Object.entries(notes)) {
+      assert.ok(ids.has(id) && (!prefix || id.startsWith(prefix)) && note.trim(), id)
+      descriptions[id] = note
+    }
+  }
+  return records
+})
 const cases = load<Case[]>('cases')
 const byId = new Map([...archive, ...cases].map((row) => [row.id, row]))
 const blueBook = archive.filter((r) => r.source === 'Project Blue Book')
@@ -28,10 +55,12 @@ function checkDate(date: string) {
 
 test('Every archived file and featured case has a unique stable ID and a usable source', () => {
   assert.equal(byId.size, archive.length + cases.length)
-  assert.equal(archive.length, blueBook.length + ministry.length)
+  assert.equal(load<Sighting[]>('archive').length, blueBook.length + ministry.length)
   assert.ok(blueBook.length >= 10000 && ministry.length >= 2700)
   for (const row of byId.values()) {
     assert.ok(row.place && row.country && row.shape && row.source)
+    assert.match(row.id, /^[a-z0-9-]+$/i)
+    assert.equal(new URL(row.url).protocol, 'https:')
     checkDate(row.date)
     if (row.time !== null) assert.match(row.time, /^([01]\d|2[0-3]):[0-5]\d$/)
     if (mapped(row)) {
@@ -63,7 +92,7 @@ test('Blue Book dates stay at month or year precision, with no invented times or
 })
 
 test('UK descriptions and page links stay attached to the correct reports', () => {
-  assert.equal(Object.keys(descriptions).length, ministry.length)
+  assert.equal(Object.keys(descriptions).filter((id) => id.startsWith('mod-')).length, ministry.length)
   assert.equal(new Set(ministry.map((r) => r.date.slice(0, 4))).size, 13)
   for (const row of ministry) {
     assert.match(row.id, /^mod-\d{4}-\d{2}-\d{2}$/)
@@ -163,4 +192,77 @@ test('The published snapshot date and counts agree with the delivered files', ()
   assert.equal(snapshot.fireballs, events.fireballs.length)
   assert.equal(snapshot.cities, load<PlaceSnapshot>('sky-places').cities.length)
   assert.equal(snapshot.stars, load<{ stars: StarRow[] }>('sky-stars').stars.length)
+})
+
+test('Every year in the survey has sourced records, including years with sparse coverage', () => {
+  const years = new Set(archive.map(year))
+  for (let i = 1942; i <= 2026; i++) assert.ok(years.has(i), String(i))
+  for (const [source, host, minimum] of [
+    ['GEP', 'zenodo.org', 1600],
+    ['Spanish Air Force', 'bibliotecavirtual.defensa.gob.es', 53],
+    ['Royal Australian Air Force', 'documents.theblackvault.com', 229],
+    ['UK National Archives', 'cdn.nationalarchives.gov.uk', 13],
+    ['Argentine Air Force', 'www.argentina.gob.ar', 400],
+  ] as const) {
+    const subset = archive.filter((r) => r.source === source)
+    assert.ok(subset.length >= minimum, source)
+    for (const r of subset) assert.equal(new URL(r.url).hostname, host)
+  }
+  assert.equal(byId.get('tna-air-14-2800')?.date, '1943-12')
+  assert.equal(byId.get('es-BMDB20160068870')?.date, '1970-06-16')
+  assert.equal(byId.get('ciae-2021-006')?.date, '2011-11-27')
+  assert.equal(byId.get('raaf-1973-41-1a')?.date, '1973-01-03')
+  for (const r of archive.filter((r) => r.id.startsWith('ciae-'))) {
+    assert.equal(new URL(r.url).hash, '#page=' + Number(r.id.split('-')[2]))
+    assert.ok(descriptions[r.id])
+  }
+})
+
+test('GEP records preserve credits, case references and uncertainty in assessments and times', () => {
+  for (const key of ['gep', 'gep-descriptions']) {
+    const data = load<Credit>(key)
+    assert.match(data.credit, /10\.5281\/zenodo\.24769716/)
+    assert.match(data.notice, /Modified/)
+    assert.match(data.license, /CDLA-Permissive-1\.0/)
+  }
+  for (const row of archive.filter((r) => r.source === 'GEP')) {
+    assert.ok(['Unidentified', 'Insufficient data', 'Unclassified'].includes(row.assessment!))
+    assert.equal(row.id, 'gep-' + row.reference!.toLowerCase().replaceAll(' ', '-'))
+  }
+  assert.equal(byId.get('gep-20151215-a')?.assessment, 'Insufficient data')
+  assert.equal(byId.get('gep-20230611-b')?.time, null)
+  assert.equal(byId.get('gep-19760612-a')?.time, null)
+  assert.ok(!byId.has('gep-19920919-a'))
+  assert.ok(!descriptions['gep-20110519-c'])
+  assert.ok(indexText(byId.get('gep-20130725-a')!).includes('20130725 a'))
+})
+
+test('Shapes describe geometry and can be combined with independent phenomena filters', () => {
+  for (const row of byId.values()) {
+    assert.ok(shapes.includes(row.shape), row.id)
+    const tags = row.phenomena ?? []
+    assert.deepEqual(
+      tags,
+      phenomena.filter((x) => tags.includes(x)),
+      row.id,
+    )
+  }
+  const row = byId.get('gep-20130725-a')!
+  assert.equal(row.shape, 'Triangle')
+  assert.deepEqual(row.phenomena, ['Light', 'Hovering'])
+  const filters = {
+    country: '',
+    day: '',
+    shape: 'Triangle',
+    phenomenon: 'Hovering',
+    source: '',
+    q: '',
+    start: 1942,
+    end: 2026,
+  }
+  assert.ok(matches(row, indexText(row), filters, ['light']))
+  assert.ok(!matches(row, indexText(row), { ...filters, phenomenon: 'Trail' }, []))
+  assert.ok(!matches(row, indexText(row), { ...filters, shape: 'Sphere' }, []))
+  assert.equal(byId.get('mod-2005-02-55')?.shape, 'Unknown')
+  assert.deepEqual(byId.get('mod-2005-02-55')?.phenomena, ['Light', 'Formation'])
 })

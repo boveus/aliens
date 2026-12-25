@@ -1,6 +1,6 @@
-# Sighting archive
+# Project Blue Book and UK Ministry of Defence
 
-The public archive contains **12,997 dated records**. A record is one catalog file or one row in a report table. Several records can describe the same event. The counts measure reporting and archival coverage.
+These two collections contribute **12,997 dated records**. A record is one catalog file or one row in a report table. Several records can describe the same event. The counts measure reporting and archival coverage.
 
 | Source | Years | Input records | Included | Mapped | Full date, time and map location |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -8,7 +8,7 @@ The public archive contains **12,997 dated records**. A record is one catalog fi
 | UK Ministry of Defence | 1997–2009 | 2,924 | 2,722 | 1,663 | 1,486 |
 | **Total** | | **13,546** | **12,997** | **7,493** | **1,486** |
 
-The archive has no reports between these two periods or after November 2009. A date with no results can fall outside the collection. For sightings without a recorded time or day, use the available date precision for browsing only.
+The [other collections](sources.md) cover the gap between these periods and extend the archive beyond November 2009. For sightings without a recorded time or day, use the available date precision for browsing only.
 
 ## Sources and interpretation
 
@@ -24,7 +24,7 @@ The archive has no reports between these two periods or after November 2009. A d
 - The importer extracts the date, time, town, area and short description. It omits the occupation column. It preserves source wording and spelling, including occasional abrupt endings, and normalizes spaces and line breaks.
 - It omits 195 rows without a firm date and seven whose printed year conflicts with the annual report. Two ranges retain their shared precision. January 3–4 becomes January 2009 and June 29–July 2 becomes 2009.
 - Of the 2,722 included rows, 2,698 have a specific day, 23 a month and one a year. There are 2,444 single clock times, including five on partial dates. Times follow the printed clock and are interpreted as local for comparison. Missing or multiple times stay null.
-- Shape filters are approximate tags from keywords in the descriptions. For example, a mention of a disc or saucer gets the Disc tag. The order of the patterns decides which tag wins. A tag can describe a formation, light or movement. The Ministry did not assign these tags.
+- The [shared classifier](../scripts/appearance.py) infers geometry and reported phenomena from the description. A formation of lights can lack a known shape. See [the tag definitions](sources.md#reading-the-tags). The Ministry did not assign these tags.
 - The [first page of the 2009 report](https://assets.publishing.service.gov.uk/media/5a7582c440f0b6397f35efcb/ufo_report_2009.pdf#page=1) includes Blairgowrie, Perthshire, at 00:10 on January 1. The surrounding rows include both unknown times and month-only dates.
 
 **Map locations.** Coordinates, place names and time zones use the [GeoNames cities500 and administrative divisions extracts](https://download.geonames.org/export/dump/readme.txt), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The importer matches normalized town names within a country and, for the US, a state. UK matches also check the supplied area against the current district or a reviewed historic equivalent. A few explicit aliases cover spelling variants and combined towns such as Blairgowrie and Rattray.

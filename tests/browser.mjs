@@ -58,7 +58,7 @@ async function explorer(page) {
   await page.locator('#reset-time').click()
   assert.equal(await count(page), total)
   await page.getByRole('button', { name: 'Play timeline' }).click()
-  await page.locator('.tl-head').getByText('1947', { exact: true }).waitFor()
+  await page.waitForFunction(() => Number(document.querySelector('#year-label').textContent) > 1942)
   await page.getByRole('button', { name: 'Pause timeline' }).click()
   await page.locator('#reset-time').click()
   await page.locator('#random').click()
@@ -168,7 +168,68 @@ async function explorer(page) {
   await page.getByRole('heading', { name: 'Evidence library' }).waitFor()
 }
 
+async function collections(page) {
+  const total = await count(page)
+  assert(total >= 15334)
+  assert.equal(
+    await page
+      .locator('#bars .empty')
+      .evaluateAll((bars) => bars.filter((bar) => +bar.dataset.year <= 2026).length),
+    0,
+  )
+  await page.locator('#filters').click()
+  await page.locator('select[name="source"]').selectOption('GEP')
+  await page.locator('select[name="shape"]').selectOption('Triangle')
+  await page.locator('select[name="phenomenon"]').selectOption('Hovering')
+  await page.getByRole('button', { name: 'Apply filters' }).click()
+  assert.equal(params(page).get('phenomenon'), 'Hovering')
+  const matches = await count(page)
+  assert(matches > 0 && matches < total)
+  await page.reload()
+  await page.locator('#map').waitFor()
+  assert.equal(await count(page), matches)
+  await page.locator('#query').fill('20130725 A')
+  await page.locator('[data-id="gep-20130725-a"]').click()
+  await page.locator('#description[lang="de"]').waitFor()
+  assert.match(await page.locator('.story').innerText(), /Unidentified/)
+  assert.match(await page.locator('.phenomena').innerText(), /Light · Hovering/)
+  assert.equal(new URL(await page.locator('.sources a').first().getAttribute('href')).host, 'zenodo.org')
+  await page.locator('#back-list').click()
+  await page.locator('#list-label').click()
+  await page.getByRole('button', { name: 'Analytics' }).click()
+  assert((await page.locator('.coverage-line[data-value="GEP"] .lit').count()) >= 68)
+  await page.locator('[data-field="year"][data-value="1970"]').click()
+  assert.equal(params(page).get('start'), '1970')
+  assert.equal(params(page).get('end'), '1970')
+  assert((await count(page)) > 0)
+  await page.locator('[data-id="es-BMDB20160068870"]').click()
+  await page
+    .locator('#description')
+    .getByText(/catalog/)
+    .waitFor()
+  const path = page.url().split('#')[0]
+  for (const [id, pattern] of [
+    ['ciae-2021-006', /2021|Tabossi|photograph/i],
+    ['tna-24-1938-2', /Belfast/],
+    ['airspace-rhine-1944', /foo fighters/],
+    ['raaf-1973-41-1a', /observations/],
+  ]) {
+    await page.goto(path + '#id=' + id)
+    await page.locator('#description').getByText(pattern).waitFor()
+  }
+  await page.goto(path + '#shape=Light')
+  await page.waitForFunction(() => location.hash.includes('phenomenon=Light'))
+  assert((await count(page)) > 1000)
+  await page.close()
+}
+
 async function mobile(page) {
+  await page.getByRole('button', { name: 'Analytics' }).tap()
+  await page.locator('.coverage-line').first().waitFor()
+  assert(await page.locator('#page').evaluate((el) => el.scrollWidth <= el.clientWidth))
+  await page.locator('[data-field="phenomenon"][data-value="Flash"]').tap()
+  assert.equal(params(page).get('phenomenon'), 'Flash')
+  await page.locator('#brand').tap()
   const sidebar = page.locator('#sidebar')
   assert.equal(await sidebar.isVisible(), false)
   await page.locator('#mobile-show').tap()
@@ -204,6 +265,7 @@ try {
   const url = process.env.BASE_URL || server.resolvedUrls.local[0]
   browser = await chromium.launch(process.platform === 'darwin' ? { channel: 'chrome' } : {})
   await explorer(await open(url))
+  await collections(await open(url))
   await mobile(await open(url, true))
   assert.deepEqual(errors, [])
   console.log('Desktop and mobile browser checks passed')

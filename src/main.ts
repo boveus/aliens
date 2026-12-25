@@ -31,10 +31,15 @@ import {
 } from 'lucide'
 import { Atlas } from './map'
 import { $, all, data, esc, fmt, icon, logo, location as placeName, toast } from './ui'
+import { loadArchive } from './catalogs'
 import { glyph } from './glyph'
 import { cover, coverCredit } from './covers'
 import {
   compare,
+  primaryTag,
+  tagSummary,
+  tagLabel,
+  phenomena,
   dateText,
   indexText,
   isCase,
@@ -131,20 +136,31 @@ function shell() {
   `
 }
 async function start() {
-  const [records, cases, snapshot, media] = await Promise.all([
-    data<Sighting[]>('data/archive.json'),
+  const [archive, cases, snapshot, media] = await Promise.all([
+    loadArchive(),
     data<Case[]>('data/cases.json'),
     data<{ archivedOn: string }>('data/snapshot.json'),
     data<Collection>('data/evidence.json'),
   ])
+  const { records } = archive
   const library = evidence(media, cases, modal, modalShell, openFromPage)
-  $('#info').onclick = () => modalShell('About the observatory', about(dateText(snapshot.archivedOn)))
+  $('#info').onclick = () =>
+    modalShell('About the observatory', about(dateText(snapshot.archivedOn), records))
   const rows = [...cases, ...records].sort(compare)
   const byId = new Map(rows.map((r) => [r.id, r]))
   const textIndex = rows.map(indexText)
   const min = year(rows[rows.length - 1]),
     max = Math.max(year(rows[0]), Number(snapshot.archivedOn.slice(0, 4)))
-  const empty: Filters = { q: '', country: '', source: '', shape: '', day: '', start: min, end: max }
+  const empty: Filters = {
+    q: '',
+    country: '',
+    source: '',
+    shape: '',
+    phenomenon: '',
+    day: '',
+    start: min,
+    end: max,
+  }
   const f: Filters = { ...empty }
   let current = 'explore'
   let group: Sighting[] | undefined, selected: Sighting | undefined
@@ -152,7 +168,6 @@ async function start() {
     results = rows
   let limit = 60
   let events: EventPoint[] = []
-  let descriptions: Promise<Record<string, string>> | undefined
   let request = 0
   shell()
   $('#loading').hidden = true
@@ -244,8 +259,8 @@ async function start() {
       .slice(append ? limit - 60 : 0, limit)
       .map(
         (r) => `<button data-id="${r.id}" class="sighting">
-      ${isCase(r) ? cover(r.id, true) : glyph(r.shape)}
-      <span class="row-content"><strong>${esc(placeName(r))}</strong><small>${dateText(r.date)}<b></b>${esc(r.shape)}</small></span>
+      ${isCase(r) ? cover(r.id, true) : glyph(primaryTag(r))}
+      <span class="row-content"><strong>${esc(placeName(r))}</strong><small>${dateText(r.date)}<b></b>${esc(tagSummary(r))}</small></span>
       ${icon(ChevronRight, 16)}</button>`,
       )
       .join('')
@@ -328,19 +343,27 @@ async function start() {
     const featured = isCase(r)
     const where = placeName(r)
     const source = external(r.url, 'View original source')
+    const account = archive.account(r)
+    const indexNote =
+      r.id.startsWith('bb-') || r.id.startsWith('es-')
+        ? 'The catalog gives the place and date. Open the original file for the full report.'
+        : 'Open the source at the linked page for the original observations.'
+    const tags = r.phenomena?.map(esc).join(' · ')
     detail.innerHTML = `<div class="detail-head"><button id="back-list">${icon(ArrowLeft, 17)} ${origin === 'cases' ? 'Case files' : origin === 'evidence' ? 'Evidence' : 'Sightings'}</button>
       ${btn('copy', 'Copy link to report', icon(Link2, 17))}${btn('close-detail', 'Close report', icon(X))}</div>
       ${featured ? cover(r.id) : ''}
       <article class="story">
-        <div class="kicker">${esc(r.source)}</div>
+        <div class="kicker">${esc(r.source)}${r.reference ? ' · ' + esc(r.reference) : ''}</div>
         <h2>${esc(featured ? r.title : where)}</h2>
         ${featured ? `<p class="loc">${icon(MapPin, 15)} ${esc(where)}</p>` : ''}
         <div class="metadata"><span>${icon(CalendarDays, 15)}${dateText(r.date)}</span>${r.time ? `<span>${icon(Clock3, 15)}${r.time} local</span>` : ''}</div>
-        <div class="shape-line">${glyph(r.shape)}<div>${esc(r.shape === 'Unknown' ? 'Shape unrecorded' : r.shape)}<small>${mapped(r) ? 'Approximate location' : 'Location unavailable on map'}</small></div></div>
+        <div class="shape-line">${glyph(primaryTag(r))}<div><strong>${r.shape === 'Unknown' ? 'Shape unspecified' : esc(tagLabel(r.shape))}</strong>
+        ${tags ? '<div class="phenomena">' + tags + '</div>' : ''}<small>${mapped(r) ? 'Approximate location' : 'Location unavailable on map'}</small></div></div>
         ${
           featured
             ? `<p class="summary">${esc(r.summary)}</p><h3>Evidence</h3><p>${esc(r.evidence)}</p><div class="artifacts"></div><h3>${esc(r.status)}</h3><p>${esc(r.assessment)}</p>`
-            : `<p id="description">${r.id.startsWith('bb-') ? 'This historical index lists the place and date. Open the original case file to examine the reports.' : 'Loading account…'}</p>`
+            : `${r.assessment ? '<p class="source-assessment">GEP assessment · ' + esc(r.assessment) + '</p>' : ''}
+              <p id="description">${account ? 'Loading account…' : esc(r.note ?? indexNote)}</p>`
         }
         ${validTime(r) ? `<button class="primary" id="reconstruct">${icon(Telescope)}Reconstruct this sky</button>` : ''}
         <div class="sources">${source}${featured && r.further ? r.further.map((s) => external(s.url, s.label)).join('') : ''}</div>
@@ -348,20 +371,24 @@ async function start() {
         ${featured ? coverCredit(r.id) : ''}
         ${results.length > 1 ? '<button id="another">Another report ' + icon(Dice5, 16) + '</button>' : ''}
       </article>`
-    if (!featured && !r.id.startsWith('bb-')) {
-      descriptions ??= data('data/descriptions.json')
-      descriptions
-        .then((d) => {
-          if (selected === r)
-            $('#description').textContent =
-              d[r.id] || 'The original record has no additional description.'
-        })
-        .catch(() => {
-          descriptions = undefined
-          if (selected === r)
-            $('#description').textContent = 'Unable to load the account. Try the original source.'
-        })
-    }
+    account
+      ?.then(({ text, language }) => {
+        if (selected !== r) return
+        const target = $('#description')
+        target.textContent =
+          text ||
+          (r.source === 'GEP'
+            ? 'Look up the case number in the original German catalog for available details.'
+            : indexNote)
+        if (language === 'de' && text) {
+          target.lang = 'de'
+          target.insertAdjacentHTML('beforebegin', '<small>Original account · German</small>')
+        }
+      })
+      .catch(() => {
+        if (selected === r)
+          $('#description').textContent = 'Unable to load the account. Try the original source.'
+      })
     if (featured) library.attach(detail, r.id)
     if (results.length > 1) $('#another').onclick = surprise
     $('#back-list').onclick = origin === 'explore' ? hideDetail : () => history.back()
@@ -389,13 +416,16 @@ async function start() {
     if (push || origin !== 'explore') $('#back-list').focus({ preventScroll: true })
   }
   function filters() {
-    const values = (key: 'country' | 'source' | 'shape') => {
-      const choices = [...new Set(rows.map((r) => r[key]))].sort()
-      return `<label>${key[0].toUpperCase() + key.slice(1)}<select name="${key}"><option value="">All ${key === 'country' ? 'countries' : key + 's'}</option>${choices.map((x) => `<option${x === f[key] ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`
+    const values = (key: 'country' | 'source' | 'shape' | 'phenomenon') => {
+      const choices = key === 'phenomenon' ? phenomena : [...new Set(rows.map((r) => r[key]))].sort()
+      const any = { country: 'All countries', source: 'All sources', shape: 'Any', phenomenon: 'Any' }
+      return `<label>${key[0].toUpperCase() + key.slice(1)}<select name="${key}"><option value="">${any[key]}</option>${choices.map((x) => `<option value="${esc(x)}"${x === f[key] ? ' selected' : ''}>${esc(key === 'shape' ? tagLabel(x) : x)}</option>`).join('')}</select></label>`
     }
     modalShell(
       'Filter sightings',
-      `<form class="filter-form">${values('country')}${values('shape')}${values('source')}
+      `<form class="filter-form">${values('country')}${values('source')}
+      <div class="years tag-filters">${values('shape')}${values('phenomenon')}</div>
+      <small class="filter-hint">Shape describes an object. Phenomena describe what people saw or heard. Choose both to narrow the results.</small>
       <div class="years"><label>From year<input required type="number" name="start" min="${min}" max="${max}" value="${f.start}"></label>
       <label>To year<input required type="number" name="end" min="${min}" max="${max}" value="${f.end}"></label></div>
       <label>Exact date<input name="day" type="date" min="${min}-01-01" max="${max}-12-31" value="${f.day}"></label>
@@ -426,7 +456,8 @@ async function start() {
   }
   function analytics() {
     renderAnalytics(page, results, f, active(), filters, reset, (key, v) => {
-      f[key] = v
+      if (key === 'year') f.start = f.end = Number(v)
+      else f[key] = v
       group = undefined
       if (key === 'day') f.start = f.end = Number(v.slice(0, 4))
       route('explore')
@@ -510,8 +541,13 @@ async function start() {
     tl.stop(false)
     const p = params()
     Object.assign(f, empty)
-    for (const k of ['q', 'country', 'source', 'shape', 'day'] as const)
+    for (const k of ['q', 'country', 'source', 'shape', 'phenomenon', 'day'] as const)
       f[k] = (p.get(k) ?? '').slice(0, 160)
+    // Older share links used shape for these observation types.
+    if (phenomena.includes(f.shape)) {
+      f.phenomenon ||= f.shape
+      f.shape = ''
+    }
     for (const k of ['start', 'end'] as const)
       if (p.has(k)) f[k] = Math.round(Math.max(min, Math.min(max, Number(p.get(k)) || empty[k])))
     if (f.start > f.end) [f.start, f.end] = [f.end, f.start]
@@ -538,7 +574,7 @@ async function start() {
   }
   function surprise() {
     const candidates = results.filter((r) => r !== selected)
-    const detailed = candidates.filter((r) => isCase(r) || r.id.startsWith('mod-'))
+    const detailed = candidates.filter((r) => isCase(r) || r.note || archive.hasAccount(r))
     const pool = detailed.length ? detailed : candidates
     if (pool.length) openRecord(pool[Math.floor(Math.random() * pool.length)])
   }
