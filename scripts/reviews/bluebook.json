@@ -1,0 +1,355 @@
+{
+  "bb-28929264": {
+    "place": "Des Moines",
+    "region": "Iowa",
+    "month": "1947-06",
+    "zone": "America/Chicago",
+    "pages": [
+      "28929265"
+    ],
+    "update": {
+      "date": "1947-06-29",
+      "shape": "Disc",
+      "note": "An observer counted five off-white saucers heading northwest, then thirteen heading west. Blue Book marked the report unreliable.",
+      "timeBasis": "The card gives a day but no clock time.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/64/9292/28929264/content/TB0106/T1206-ProjectBlueBook/T1206_0001/images/0645.jpg"
+    }
+  },
+  "bb-28930191": {
+    "place": "Columbus",
+    "region": "Ohio",
+    "month": "1948-01",
+    "zone": "America/New_York",
+    "pages": [
+      "28930192"
+    ],
+    "update": {
+      "note": "A pilot described an amber object that looked like a large star or planet and appeared motionless.",
+      "timeBasis": "The card lists 19:53, but labels 7 January as the date of information. The observation day is uncertain.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/91/9301/28930191/content/TB0106/T1206-ProjectBlueBook/T1206_0002/images/0494.jpg"
+    }
+  },
+  "bb-28933135": {
+    "place": "Tampa",
+    "region": "Florida",
+    "month": "1949-01",
+    "zone": "America/New_York",
+    "pages": [
+      "28933136"
+    ],
+    "update": {
+      "shape": "Circle",
+      "note": "Several people reported a white circular object moving fast at low altitude. An annotation suggests an aircraft.",
+      "timeBasis": "The clock is faded. The only day given is the date of information.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/35/9331/28933135/content/TB0106/T1206-ProjectBlueBook/T1206_0004/images/0499.jpg"
+    }
+  },
+  "bb-28938389": {
+    "place": "Roswell",
+    "region": "New Mexico",
+    "month": "1950-09",
+    "zone": "America/Denver",
+    "pages": [
+      "28938390"
+    ],
+    "update": {
+      "shape": "Circle",
+      "note": "Ground observers saw a blue-white circular object moving northwest make a sharp right turn. An annotation suggests an aircraft.",
+      "timeBasis": "The information and report dates differ, and the clock entry is difficult to read.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/89/9383/28938389/content/TB0106/T1206-ProjectBlueBook/T1206_0007/images/1090.jpg"
+    }
+  },
+  "bb-28938919": {
+    "place": "Big Bear Lake",
+    "region": "California",
+    "month": "1951-01",
+    "zone": "America/Los_Angeles",
+    "pages": [
+      "28938920"
+    ],
+    "gmt": "14/2038Z",
+    "update": {
+      "date": "1951-01-14",
+      "time": "12:38",
+      "shape": "Circle",
+      "note": "A pilot reported a round object moving west without sound or an exhaust trail. Blue Book considered a balloon but found the data insufficient.",
+      "locationBasis": "The town marks the reported area of an airborne observation.",
+      "timeBasis": "The card gives 20:38 GMT on 14 January, or 12:38 Pacific standard time.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/19/9389/28938919/content/TB0106/T1206-ProjectBlueBook/T1206_0008/images/00125.jpg"
+    }
+  },
+  "bb-28940639": {
+    "place": "Watsonville",
+    "region": "California",
+    "month": "1952-01",
+    "zone": "America/Los_Angeles",
+    "pages": [
+      "28940640"
+    ],
+    "update": {
+      "phenomena": [
+        "Fireball",
+        "Trail"
+      ],
+      "note": "A newspaper account described a fireball with a blue-green tail that looked beaded. The card also mentions reports from nearby towns.",
+      "timeBasis": "The account says shortly after 01:00 Pacific time. It gives no end time, and the card labels 4 January as the date of information.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/39/9406/28940639/content/TB0106/T1206-ProjectBlueBook/T1206_0009/images/0308.jpg"
+    }
+  },
+  "bb-28953468": {
+    "place": "Greensboro",
+    "region": "North Carolina",
+    "month": "1953-02",
+    "zone": "America/New_York",
+    "pages": [
+      "28953469"
+    ],
+    "gmt": "18/1645Z",
+    "update": {
+      "date": "1953-02-18",
+      "time": "11:45",
+      "phenomena": [
+        "Flash"
+      ],
+      "note": "Observers in Virginia and North Carolina saw a flash that some took for an explosion. The card attributes it to a meteor.",
+      "locationBasis": "The card lists Greensboro and describes reports across two states.",
+      "timeBasis": "The card gives 16:45 GMT on 18 February, or 11:45 Eastern standard time.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/68/9534/28953468/content/TB0106/T1206-ProjectBlueBook/T1206_0017/images/1024.jpg"
+    }
+  },
+  "bb-28957994": {
+    "place": "Savannah",
+    "region": "Georgia",
+    "month": "1954-04",
+    "zone": "America/New_York",
+    "pages": [
+      "28957995"
+    ],
+    "update": {
+      "shape": "Circle",
+      "phenomena": [
+        "Light"
+      ],
+      "note": "Reports described a silent, round red glow with a halo. Blue Book suggested a weather balloon or a star.",
+      "timeBasis": "The card groups sightings on 6, 13 and 19 April at different times.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/94/9579/28957994/content/TB0106/T1206-ProjectBlueBook/T1206_0020/images/1017.jpg"
+    }
+  },
+  "bb-28960821": {
+    "place": "St. Ignace",
+    "region": "Michigan",
+    "month": "1955-01",
+    "zone": "America/Detroit",
+    "pages": [
+      "28960822"
+    ],
+    "gmt": "04/0028Z",
+    "update": {
+      "date": "1955-01-03",
+      "time": "19:28",
+      "phenomena": [
+        "Light",
+        "Hovering"
+      ],
+      "note": "A white light appeared to hover for an hour without sound or a trail. The card suggests a star or planet.",
+      "timeBasis": "The handwritten correction to 3 January agrees with 00:28 GMT on 4 January, or 19:28 local time the evening before.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/21/9608/28960821/content/TB0106/T1206-ProjectBlueBook/T1206_0022/images/0700.jpg"
+    }
+  },
+  "bb-28964865": {
+    "place": "Pontiac",
+    "region": "Michigan",
+    "month": "1956-02",
+    "zone": "America/Detroit",
+    "pages": [
+      "28964866"
+    ],
+    "gmt": "15/2325Z",
+    "update": {
+      "date": "1956-02-15",
+      "time": "18:25",
+      "note": "Two multicolored objects moved slowly south and remained visible after ten minutes. Blue Book considered balloons.",
+      "timeBasis": "The card gives 23:25 GMT on 15 February, or 18:25 local time. The objects were still visible when reported.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/65/9648/28964865/content/TB0106/T1206-ProjectBlueBook/T1206_0024/images/1172.jpg"
+    }
+  },
+  "bb-28968860": {
+    "place": "Liberty",
+    "region": "Pennsylvania",
+    "month": "1957-01",
+    "zone": "America/New_York",
+    "pages": [
+      "28968861"
+    ],
+    "gmt": "19/2230Z",
+    "update": {
+      "date": "1957-01-19",
+      "time": "17:30",
+      "shape": "Circle",
+      "phenomena": [
+        "Light",
+        "Trail"
+      ],
+      "note": "A round white light traveled southeast for three to five minutes. Four trails appeared, then four more. Investigators attributed the sighting to a high-flying B-52.",
+      "timeBasis": "The card gives 22:30 GMT on 19 January, or 17:30 Eastern standard time.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/60/9688/28968860/content/TB0106/T1206-ProjectBlueBook/T1206_0027/images/0318.jpg"
+    }
+  },
+  "bb-28976549": {
+    "place": "University City",
+    "region": "Missouri",
+    "month": "1958-01",
+    "zone": "America/Chicago",
+    "pages": [
+      "28976550",
+      "28976551"
+    ],
+    "gmt": "06/0320Z",
+    "update": {
+      "date": "1958-01-05",
+      "time": "21:20",
+      "shape": "Circle",
+      "note": "A round blue-and-white object descended rapidly and silently. The card mentions a possible tail and suggests a meteor.",
+      "timeBasis": "The card gives 03:20 GMT on 6 January, or 21:20 local time on 5 January, matching the date on the message.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/49/9765/28976549/content/TB0106/T1206-ProjectBlueBook/T1206_0031/images/01292.jpg"
+    }
+  },
+  "bb-28984951": {
+    "place": "Elko",
+    "region": "Nevada",
+    "month": "1959-10",
+    "zone": "America/Los_Angeles",
+    "pages": [
+      "28984952"
+    ],
+    "update": {
+      "date": "1959-10-12",
+      "note": "The observer reported photographing an object near Elko. Investigators requested the negative but did not receive it.",
+      "timeBasis": "The card dates the reported photograph to 12 October. It also mentions other sightings and gives no clock time.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/51/9849/28984951/content/TB0106/T1206-ProjectBlueBook/T1206_0037/images/0260.jpg"
+    }
+  },
+  "bb-28987326": {
+    "place": "Crossett",
+    "region": "Arkansas",
+    "month": "1960-06",
+    "zone": "America/Chicago",
+    "pages": [
+      "28987327",
+      "28987328"
+    ],
+    "local": "20:15",
+    "update": {
+      "date": "1960-06-23",
+      "time": "20:15",
+      "window": {
+        "start": "20:15",
+        "end": "20:30",
+        "kind": "estimated",
+        "anchor": "20:15"
+      },
+      "note": "An observer followed a hazy, moonlike object for about five seconds before trees blocked the view. The card compares the account with meteor reports from Louisiana.",
+      "timeBasis": "The witness placed the five seconds between 20:15 and 20:30. Replay starts at the card’s local time of 20:15. Its GMT entry is overwritten, so the historical offset is uncertain.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/26/9873/28987326/content/TB0106/T1206-ProjectBlueBook/T1206_0038/images/0979.jpg"
+    }
+  },
+  "bb-28991676": {
+    "place": "Cincinnati",
+    "region": "Ohio",
+    "month": "1961-03",
+    "zone": "America/New_York",
+    "pages": [
+      "28991677"
+    ],
+    "gmt": "03/0030Z",
+    "update": {
+      "date": "1961-03-02",
+      "time": "19:30",
+      "phenomena": [
+        "Light",
+        "Trail"
+      ],
+      "note": "A silent white streak of light traveled north for about five seconds before fading. Blue Book considered a bright meteor likely.",
+      "timeBasis": "The local entry of 19:30 on 2 March agrees with 00:30 GMT on 3 March.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/76/9916/28991676/content/TB0106/T1206-ProjectBlueBook/T1206_0041/images/1290.jpg"
+    }
+  },
+  "bb-28998684": {
+    "place": "Ogden",
+    "region": "Utah",
+    "month": "1962-08",
+    "zone": "America/Denver",
+    "pages": [
+      "28998685"
+    ],
+    "update": {
+      "phenomena": [
+        "Formation"
+      ],
+      "note": "Three dull metallic objects moved quickly in a V formation toward the south. The card notes similarities to a meteor sighting.",
+      "timeBasis": "The day and GMT digits are too faint to confirm.",
+      "evidenceUrl": "https://catalog.archives.gov/medialive/84/9986/28998684/content/TB0106/T1206-ProjectBlueBook/T1206_0046/images/0685.jpg"
+    }
+  },
+  "bb-302530655": {
+    "place": "Dayton",
+    "region": "Ohio",
+    "month": "1963-10",
+    "zone": "America/New_York",
+    "pages": [
+      "302530656"
+    ],
+    "update": {
+      "date": "1963-10-06",
+      "phenomena": [
+        "Light",
+        "Flash"
+      ],
+      "note": "A witness reported a brief flash of light moving across the sky. Both the witness and Blue Book suggested a meteor.",
+      "timeBasis": "The card gives 20:26 local and 01:26 GMT the next day. The archive’s time zone converts the latter to 21:26, so the replay time is withheld.",
+      "evidenceUrl": "https://catalog.archives.gov/medialz/partners/dc-metro/rg-341/597821/T1206-ProjectBlueBook_0049/images/0485.jp2"
+    }
+  },
+  "bb-302531438": {
+    "place": "Red Bluff",
+    "region": "California",
+    "month": "1964-01",
+    "zone": "America/Los_Angeles",
+    "pages": [
+      "302531439"
+    ],
+    "gmt": "23/0345Z",
+    "update": {
+      "date": "1964-01-22",
+      "time": "19:45",
+      "shape": "Circle",
+      "phenomena": [
+        "Light",
+        "Hovering"
+      ],
+      "note": "A round white light hung above a mountain for 15 to 20 minutes. Blue Book attributed its sudden disappearance to Venus setting behind the ridge.",
+      "timeBasis": "The card gives 03:45 GMT on 23 January, or 19:45 local time on 22 January.",
+      "evidenceUrl": "https://catalog.archives.gov/medialz/partners/dc-metro/rg-341/597821/T1206-ProjectBlueBook_0049/images/1186.jp2"
+    }
+  },
+  "bb-302560201": {
+    "place": "Sebring",
+    "region": "Florida",
+    "month": "1967-01",
+    "zone": "America/New_York",
+    "pages": [
+      "302560202"
+    ],
+    "skip": "The page places the witness in a different town from the catalog title."
+  },
+  "bb-302580835": {
+    "place": "Bronx",
+    "region": "New York",
+    "month": "1968-11",
+    "zone": "America/New_York",
+    "pages": [
+      "302580836"
+    ],
+    "skip": "Isolated page 5 of a nine-page questionnaire. The sheet has no date or location to confirm attribution."
+  }
+}

@@ -1,0 +1,62 @@
+reference	country	region	place	id	name	lat	lon	zone	role
+20220524 B	BE	Wallonien	Thimister-Clermont - Elsaute	7732060	Thimister-Clermont	50.6537	5.8643	Europe/Brussels	town
+20160621 A	BR	Bahia	Salvador - Ondina	3450554	Salvador	-12.9756	-38.491	America/Bahia	town
+20241026 B	DK	Syddanmark	Henne Strand	2620440	Henne Strand	55.7379	8.1783	Europe/Copenhagen	town
+20150511 A	FR	Île-de-France	Paris	2988507	Paris	48.8534	2.3488	Europe/Paris	town
+20150305 A	FR	Provence-Alpes-Côte d’Azur	Moustiers-Sainte-Marie	2991346	Moustiers-Sainte-Marie	43.8462	6.2217	Europe/Paris	town
+20141009 A	FR	Lothringen	Forbach	3017805	Forbach	49.1885	6.8925	Europe/Paris	town
+20140717 A	FR	Lothringen	Grosbliederstroff	3014560	Grosbliederstroff	49.1581	7.0241	Europe/Paris	town
+20160812 B	GR	Zentralmakedonien	Nea Potidea	8411066	Néa Potídhaia	40.1943	23.3287	Europe/Athens	town
+20250321 A	IS	Suðurland	Selfoss (Hestvatn)	3416381	Hestvatn	64.0224	-20.7052	Atlantic/Reykjavik	landmark
+20240914 A	IT	Sardinien	Telti (Luftraum über)	3165835	Telti	40.8757	9.3533	Europe/Rome	airspace
+20260728 B	IT	Emilia-Romagna	Cesenatico - Valverde	3178956	Cesenatico	44.1999	12.3991	Europe/Rome	town
+20200929 A	IT	Sizilien	Mirabella Imbaccari	2524135	Mirabella Imbaccari	37.327	14.446	Europe/Rome	town
+20140813 A	IT	Emilia-Romagna	Rimini	3169361	Rimini	44.0575	12.5653	Europe/Rome	town
+20100624 A	IT	Burggrafenamt	Gargazon	3176305	Gargazzone	46.5846	11.2016	Europe/Rome	town
+20220700 B	CA	Nova Scotia	Whycocomagh	6181367	Whycocomagh	45.9834	-61.1152	America/Halifax	town
+20250822 A	HR	Istrien	Labin	3196834	Labin	45.095	14.1197	Europe/Zagreb	town
+20250826 B	HR	Istrien	Medulin	3195307	Medulin	44.8225	13.935	Europe/Zagreb	town
+20250826 A	HR	Istrien	Labin	3196834	Labin	45.095	14.1197	Europe/Zagreb	town
+20220624 B	HR	Šibenik-Knin	Pirovac	3193331	Pirovac	43.8192	15.6728	Europe/Zagreb	town
+20120409 A	LU		Dudelange (Düdelingen)	2960634	Dudelange	49.4806	6.0875	Europe/Luxembourg	town
+20110312 A	LU		Echternach	2960630	Echternach	49.8121	6.4185	Europe/Luxembourg	town
+20261121 A	MX		Culiacán (Luftraum über)	4012176	Culiacán	24.8021	-107.3942	America/Mazatlan	airspace
+20250513 A	NL	Zeeland	Kamperland	2753097	Kamperland	51.5717	3.7042	Europe/Amsterdam	town
+20160930 A	NL	Nordholland	Velsen - IJmuiden	2753376	IJmuiden	52.4603	4.6105	Europe/Amsterdam	town
+20110828 A	NL	Südholland	Hellevoetsluis	2754454	Hellevoetsluis	51.8333	4.1333	Europe/Amsterdam	town
+20180723 A	MK	Polog	Chelopek (Čelopek)	792007	Čelopek	41.9317	21.0133	Europe/Skopje	town
+20161212 B	PL	Niederschlesien	Wrocław (Breslau)	3081368	Wrocław	51.1029	17.0301	Europe/Warsaw	town
+20190800 A	PL	Pommern	Stary Targ	3084759	Stary Targ	53.9233	19.17	Europe/Warsaw	town
+20150800 B	SE	Kronobergs län	Väckelsång ( See Åsnen)	2724688	Åsnen	56.6262	14.6515	Europe/Stockholm	landmark
+20260829 A	CH	Bern	Thun - Lerchenfeld	2658377	Thun	46.7512	7.6217	Europe/Zurich	town
+20250222 B	CH	Aargau	Gontenschwil	2660563	Gontenschwil	47.2717	8.144	Europe/Zurich	town
+20240810 A	CH	Zürich	Zürich - Seebach	2657896	Zürich	47.3667	8.55	Europe/Zurich	town
+20240522 A	CH	Solothurn	Himmelried - Kastel	2660350	Himmelried	47.4214	7.5998	Europe/Zurich	town
+20231230 A	CH	Aargau	Kölliken	2660120	Kölliken	47.3334	8.0224	Europe/Zurich	town
+20220803 A	CH	Bern	Burgdorf	2661321	Burgdorf	47.059	7.6279	Europe/Zurich	town
+20220515 B	CH	Bern	Burgdorf	2661321	Burgdorf	47.059	7.6279	Europe/Zurich	town
+20100800 C	CH	Zürich	Winterthur - Wülflingen	2657970	Winterthur	47.5056	8.7241	Europe/Zurich	town
+20140220 A	CH	Zug	Zug	2657908	Zug	47.1724	8.5175	Europe/Zurich	town
+20140127 A	CH	Thurgau	Amriswil	2661756	Amriswil	47.547	9.2959	Europe/Zurich	town
+20131108 B	CH	Zürich	Bachenbülach	2661651	Bachenbülach	47.5032	8.5456	Europe/Zurich	town
+20140105 A	CH	Thurgau	Tägerwilen	2658432	Tägerwilen	47.657	9.14	Europe/Zurich	town
+20130826 A	CH	Aargau	Schöftland	2658714	Schöftland	47.3059	8.0512	Europe/Zurich	town
+20110407 C	CH	St. Gallen	St. Gallen - Winkeln	2658822	Sankt Gallen	47.4239	9.3748	Europe/Zurich	town
+20101213 A	CH	Basel-Landschaft	Allschwil	2661810	Allschwil	47.5507	7.536	Europe/Zurich	town
+20231120 A	ES	Kanarische Inseln	Los Realejos	6692471	Los Realejos	28.3849	-16.5828	Atlantic/Canary	town
+20230919 B	ES	Kanarische Inseln	Maspalomas, Gran Canaria	2514042	Maspalomas	27.7606	-15.586	Atlantic/Canary	town
+20230108 A	ES	Kanarische Inseln	Puerto de la Cruz - La Paz	2512196	Puerto de la Cruz	28.4169	-16.5509	Atlantic/Canary	town
+20171113 B	ES	Balearische Inseln	Peguera	6355019	Peguera	39.5375	2.4481	Europe/Madrid	town
+20161014 A	ES	Valencia	Valencia	2509954	Valencia	39.4739	-0.3797	Europe/Madrid	town
+20130602 A	ES	Kanarische Inseln	Playa de Las Américas, Teneriffa	6355183	Playa de las Américas	28.064	-16.7301	Atlantic/Canary	town
+20140700 D	SY	al-Hasaka	Qamischli - Al-Suryan	173377	Al Qāmishlī	37.0521	41.2314	Asia/Damascus	town
+20190404 A	TH	Surat Thani	Lamai (Strand Lamai Beach)	7284220	Lamai Beach	9.4659	100.045	Asia/Bangkok	town
+20181221 C	TH	Ko Samui	Lamai Beach	7284220	Lamai Beach	9.4659	100.045	Asia/Bangkok	town
+20140809 E	TH		Kanchanaburi	1153081	Kanchanaburi	14.0041	99.5483	Asia/Bangkok	town
+20250514 A	TN	Sousse	Sousse	2464915	Sousse	35.8254	10.637	Africa/Tunis	town
+20260803 A	TR	Antalya	Konakli	306626	Konaklı	36.5925	31.8954	Europe/Istanbul	town
+20181006 A	TR	Izmir	Özdere	302986	Özdere	38.0161	27.1281	Europe/Istanbul	town
+20170926 A	TR	Kars	Kars	743952	Kars	40.5983	43.0855	Europe/Istanbul	town
+20100709 A	US	District of Columbia	Washington, D.C.	4140963	Washington	38.8951	-77.0364	America/New_York	town
+20240519 A	GB	England	London - Pinner (Luftraum)	2640275	Pinner	51.5938	-0.3822	Europe/London	airspace
+20101011 A	EG	Dschanub Sina	Sharm El Sheikh - Ras Om El Sid	349340	Sharm el-Sheikh	27.9158	34.3299	Africa/Cairo	town

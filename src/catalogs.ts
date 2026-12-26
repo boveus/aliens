@@ -1,4 +1,6 @@
 import type { Sighting } from './model'
+import { applyReviews, type ReviewFile, type Suggestions } from './review'
+import reviews from './reviews.json'
 import catalogs from './catalogs.json'
 import { data } from './ui'
 
@@ -12,18 +14,22 @@ type AccountsFile = Accounts | { descriptions: Accounts }
 export async function loadArchive() {
   const catalog = new Map<string, Catalog>()
   const pending = new Map<string, Promise<Accounts>>()
-  const batches = await Promise.all(
-    catalogs.map(async (entry) => {
-      const file = await data<RecordsFile>(`data/${entry.name}.json`)
-      const rows = Array.isArray(file) ? file : file.records
-      for (const row of rows) {
-        if (entry.accounts && (!entry.prefix || row.id.startsWith(entry.prefix))) {
-          catalog.set(row.id, entry)
+  const [patches, related, batches] = await Promise.all([
+    Promise.all(reviews.map((name) => data<ReviewFile>(`data/${name}-review.json`))),
+    data<Suggestions>('data/related.json'),
+    Promise.all(
+      catalogs.map(async (entry) => {
+        const file = await data<RecordsFile>(`data/${entry.name}.json`)
+        const rows = Array.isArray(file) ? file : file.records
+        for (const row of rows) {
+          if (entry.accounts && (!entry.prefix || row.id.startsWith(entry.prefix))) {
+            catalog.set(row.id, entry)
+          }
         }
-      }
-      return rows
-    }),
-  )
+        return rows
+      }),
+    ),
+  ])
   function account(row: Sighting) {
     const entry = catalog.get(row.id)
     const name = entry?.accounts
@@ -40,5 +46,10 @@ export async function loadArchive() {
     }
     return promise.then((accounts) => ({ text: accounts[row.id], language: entry.language }))
   }
-  return { records: batches.flat(), account, hasAccount: (row: Sighting) => catalog.has(row.id) }
+  return {
+    records: applyReviews(batches.flat(), patches),
+    related,
+    account,
+    hasAccount: (row: Sighting) => catalog.has(row.id),
+  }
 }

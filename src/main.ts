@@ -31,10 +31,12 @@ import {
 } from 'lucide'
 import { Atlas } from './map'
 import { $, all, data, esc, fmt, icon, logo, location as placeName, toast } from './ui'
+import { locationBasis } from './review'
 import { loadArchive } from './catalogs'
 import { glyph } from './glyph'
 import { cover, coverCredit } from './covers'
 import {
+  accessOptions,
   compare,
   primaryTag,
   tagSummary,
@@ -147,6 +149,7 @@ async function start() {
   $('#info').onclick = () =>
     modalShell('About the observatory', about(dateText(snapshot.archivedOn), records))
   const rows = [...cases, ...records].sort(compare)
+  for (const r of rows) if (archive.related[r.id]) r.related = archive.related[r.id]
   const byId = new Map(rows.map((r) => [r.id, r]))
   const textIndex = rows.map(indexText)
   const min = year(rows[rows.length - 1]),
@@ -158,6 +161,7 @@ async function start() {
     shape: '',
     phenomenon: '',
     day: '',
+    access: '',
     start: min,
     end: max,
   }
@@ -349,6 +353,17 @@ async function start() {
         ? 'The catalog gives the place and date. Open the original file for the full report.'
         : 'Open the source at the linked page for the original observations.'
     const tags = r.phenomena?.map(esc).join(' · ')
+    const clockLabel = r.window ? r.window.start + '–' + r.window.end : (r.times?.join(' & ') ?? r.time)
+    const prior = r.original
+    const sourceDate = prior && prior.date !== r.date ? 'Catalog date · ' + dateText(prior.date) : ''
+    const links = (r.related ?? [])
+      .map(({ id, reason }) => {
+        const match = byId.get(id)!
+        return `<button data-related="${id}"><strong>${esc(placeName(match))} ${icon(ChevronRight, 15)}</strong>
+       <small>${esc(match.source)} · ${esc(match.reference ?? match.id)}<br>${dateText(match.date)} · ${match.time} local</small>
+       <span>${esc(reason)}</span></button>`
+      })
+      .join('')
     detail.innerHTML = `<div class="detail-head"><button id="back-list">${icon(ArrowLeft, 17)} ${origin === 'cases' ? 'Case files' : origin === 'evidence' ? 'Evidence' : 'Sightings'}</button>
       ${btn('copy', 'Copy link to report', icon(Link2, 17))}${btn('close-detail', 'Close report', icon(X))}</div>
       ${featured ? cover(r.id) : ''}
@@ -356,19 +371,33 @@ async function start() {
         <div class="kicker">${esc(r.source)}${r.reference ? ' · ' + esc(r.reference) : ''}</div>
         <h2>${esc(featured ? r.title : where)}</h2>
         ${featured ? `<p class="loc">${icon(MapPin, 15)} ${esc(where)}</p>` : ''}
-        <div class="metadata"><span>${icon(CalendarDays, 15)}${dateText(r.date)}</span>${r.time ? `<span>${icon(Clock3, 15)}${r.time} local</span>` : ''}</div>
+        <div class="metadata"><span>${icon(CalendarDays, 15)}${dateText(r.date)}</span>${r.time ? `<span>${icon(Clock3, 15)}${esc(clockLabel!)} local</span>` : ''}</div>
         <div class="shape-line">${glyph(primaryTag(r))}<div><strong>${r.shape === 'Unknown' ? 'Shape unspecified' : esc(tagLabel(r.shape))}</strong>
-        ${tags ? '<div class="phenomena">' + tags + '</div>' : ''}<small>${mapped(r) ? 'Approximate location' : 'Location unavailable on map'}</small></div></div>
+        ${tags ? '<div class="phenomena">' + tags + '</div>' : ''}<small>${esc(locationBasis(r))}</small></div></div>
         ${
           featured
             ? `<p class="summary">${esc(r.summary)}</p><h3>Evidence</h3><p>${esc(r.evidence)}</p><div class="artifacts"></div><h3>${esc(r.status)}</h3><p>${esc(r.assessment)}</p>`
-            : `${r.assessment ? '<p class="source-assessment">GEP assessment · ' + esc(r.assessment) + '</p>' : ''}
+            : `${r.assessment ? '<p class="source-assessment">' + (r.source === 'GEP' ? 'GEP' : 'Source') + ' assessment · ' + esc(r.assessment) + '</p>' : ''}
               <p id="description">${account ? 'Loading account…' : esc(r.note ?? indexNote)}</p>`
         }
+        ${account && r.note ? `<p class="review-note">${esc(r.note)}</p>` : ''}
+        ${
+          sourceDate || r.timeBasis || r.window
+            ? `<div class="review-basis">${sourceDate ? `<small>${sourceDate}</small>` : ''}
+          ${r.window ? `<strong>${r.window.kind === 'estimated' ? 'Estimated' : 'Reported'} window · ${r.window.start}–${r.window.end}</strong>` : ''}
+          ${r.timeBasis ? `<span>${esc(r.timeBasis)}</span>` : ''}</div>`
+            : ''
+        }
         ${validTime(r) ? `<button class="primary" id="reconstruct">${icon(Telescope)}Reconstruct this sky</button>` : ''}
-        <div class="sources">${source}${featured && r.further ? r.further.map((s) => external(s.url, s.label)).join('') : ''}</div>
+        <div class="sources">${source}${r.evidenceUrl && r.evidenceUrl !== r.url ? external(r.evidenceUrl, r.evidenceUrl.includes('geonames.org/') ? 'Check the location' : 'Review supporting evidence') : ''}${featured && r.further ? r.further.map((s) => external(s.url, s.label)).join('') : ''}</div>
         ${featured && r.released ? `<small>Government release · ${dateText(r.released)}</small>` : ''}
         ${featured ? coverCredit(r.id) : ''}
+        ${
+          links
+            ? `<section class="connections"><h3>Possible connections</h3>
+          <p>These reports may describe the same event. The number of independent witnesses is unknown.</p>${links}</section>`
+            : ''
+        }
         ${results.length > 1 ? '<button id="another">Another report ' + icon(Dice5, 16) + '</button>' : ''}
       </article>`
     account
@@ -389,6 +418,16 @@ async function start() {
         if (selected === r)
           $('#description').textContent = 'Unable to load the account. Try the original source.'
       })
+    for (const button of all('[data-related]', detail))
+      button.onclick = () => {
+        const next = byId.get(button.dataset.related!)!
+        if (results.includes(next)) openRecord(next)
+        else {
+          history.pushState({}, '', location.pathname)
+          reset()
+          openRecord(next, false)
+        }
+      }
     if (featured) library.attach(detail, r.id)
     if (results.length > 1) $('#another').onclick = surprise
     $('#back-list').onclick = origin === 'explore' ? hideDetail : () => history.back()
@@ -428,6 +467,14 @@ async function start() {
       <small class="filter-hint">Shape describes an object. Phenomena describe what people saw or heard. Choose both to narrow the results.</small>
       <div class="years"><label>From year<input required type="number" name="start" min="${min}" max="${max}" value="${f.start}"></label>
       <label>To year<input required type="number" name="end" min="${min}" max="${max}" value="${f.end}"></label></div>
+      <label>Investigation<select name="access"><option value="">All sightings</option>${Object.entries(
+        accessOptions,
+      )
+        .map(
+          ([key, label]) =>
+            `<option value="${key}"${key === f.access ? ' selected' : ''}>${label}</option>`,
+        )
+        .join('')}</select></label>
       <label>Exact date<input name="day" type="date" min="${min}-01-01" max="${max}-12-31" value="${f.day}"></label>
       <div class="form-buttons"><button type="button" id="reset-filters">Reset all</button><button class="primary">Apply filters</button></div></form>`,
     )
@@ -507,6 +554,10 @@ async function start() {
                 date: preset.date,
                 time: preset.time,
                 zone: preset.zone,
+                window: preset.window,
+                times: preset.times,
+                timeBasis: preset.timeBasis,
+                locationBasis: locationBasis(preset),
               }
             : undefined,
         )
@@ -543,6 +594,8 @@ async function start() {
     Object.assign(f, empty)
     for (const k of ['q', 'country', 'source', 'shape', 'phenomenon', 'day'] as const)
       f[k] = (p.get(k) ?? '').slice(0, 160)
+    const access = p.get('access')
+    if (access && Object.hasOwn(accessOptions, access)) f.access = access
     // Older share links used shape for these observation types.
     if (phenomena.includes(f.shape)) {
       f.phenomenon ||= f.shape

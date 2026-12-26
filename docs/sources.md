@@ -1,23 +1,26 @@
 # Observatory collections
 
-The archive includes 15,322 dated records and 12 featured investigations. It covers every year from 1942 through 2026. Of the 2,325 additions to the original two collections, 674 fall in 1970–1996 and 1,310 in 2010–2026. The early years remain particularly thin. Each year from 1943 through 1946 has only one record.
+The archive includes 15,328 dated records and 12 featured investigations. It covers every year from 1942 through 2026. Of the 2,331 additions to the original two collections, 674 fall in 1970–1996 and 1,316 in 2010–2026. The early years remain particularly thin. Each year from 1943 through 1946 has only one record.
 
-| Collection and methods | Years with entries | Records | Approximate map pins | Sky replay |
+| Collection and methods | Years with entries | Records | Map pins | Sky replay |
 | --- | --- | ---: | ---: | ---: |
-| [Project Blue Book](archive.md) | 1947–1969 | 10,275 | 5,830 | 0 |
-| [UK Ministry of Defence](archive.md) | 1997–2009 | 2,722 | 1,663 | 1,486 |
-| [GEP](gep.md) | 68 years within 1942–2026 | 1,626 | 1,234 | 842 |
-| [Argentine Air Force](modern.md) | 2010–2025 | 402 | 293 | 0 |
+| [Project Blue Book](archive.md) | 1947–1969 | 10,275 | 5,830 | 9 |
+| [UK Ministry of Defence](archive.md) | 1997–2009 | 2,722 | 2,012 | 1,809 |
+| [GEP](gep.md) | 68 years within 1942–2026 | 1,626 | 1,295 | 885 |
+| [Argentine Air Force](modern.md) | 2010–2025 | 402 | 293 | 51 |
 | [Royal Australian Air Force](historical.md) | 1973 and 1974 | 229 | 188 | 162 |
 | [Spanish Air Force](spain.md) | 25 years within 1965–1995 | 53 | 32 | 0 |
 | [UK National Archives highlights](historical.md) | Selected years in 1989–1996 | 12 | 3 | 0 |
+| [International investigations](new-sources.md) | Selected years in 2014–2024 | 6 | 5 | 4 |
 | [Early accounts](#early-accounts) | 1943, 1944 and 1946 | 3 | 0 | 0 |
 | [Featured investigations](cases.md) | Selected years in 1942–2023 | 12 | 10 | 3 |
-| **All entries** | **85 years** | **15,334** | **9,253** | **2,493** |
+| **All entries** | **85 years** | **15,340** | **9,668** | **2,923** |
+
+These totals include [reviewed additions](review.md). For observations since 2010, 33 countries have a searchable report, 30 have a pin and 21 have at least one replay. A lake or airspace pin can give context without locating the observer.
 
 The table separates catalog batches from featured investigations. Analytics groups all entries by their credited source, so an archival guide and a featured case can share a row there. A report, an index file and an investigation are different units. Multiple people can report the same incident. The totals reflect what a collection published and which records could be dated. Some investigations found conventional explanations.
 
-Use **Analytics → Source coverage** to see the years present under the current filters. Selecting a source, year, shape or phenomenon opens the matching Explorer list. Entries with no reliable location remain in the list. Sky replay requires a day, a single usable time, a position and a time zone. Replays use approximate positions and do not identify a sighting.
+Use **Analytics → Source coverage** to see the years present under the current filters. Selecting a source, year, shape or phenomenon opens the matching Explorer list. Entries with no reliable location remain in the list. Sky replay requires a day, a usable local clock or window, a viewing position and a time zone. Replays use approximate positions and do not identify a sighting.
 
 ## Reading the tags
 
@@ -49,7 +52,7 @@ Use **Analytics → Source coverage** to see the years present under the current
 
 A triangular arrangement of lights can have **Light** and **Formation** with no known object shape. A triangular body with lights can have **Triangle** and **Light**. The absence of a tag can mean that the relevant passage was unavailable, ambiguous or missed by the classifier.
 
-The [English and German rules](../scripts/appearance.py) read UK ministry and GEP descriptions, screen common negations and distinguish some arrangements, trajectories and size comparisons from shapes. They are approximate. The other sources use reviewed tags where the account supports them. Catalog titles alone do not supply appearance information. In particular the Blue Book and Spanish metadata have no assigned shape. A report’s assessment, proposed explanation and sensor type are separate from its appearance.
+The [English and German rules](../scripts/appearance.py) read UK ministry and GEP descriptions, screen common negations and distinguish some arrangements, trajectories and size comparisons from shapes. They are approximate. The other sources use reviewed tags where the account supports them. Catalog titles alone do not supply appearance information. The Blue Book and Spanish metadata supply no shapes. The [scan review](bluebook-pilot.md) supports shapes for eight Blue Book files. A report’s assessment, proposed explanation and sensor type are separate from its appearance.
 
 ## Early accounts
 

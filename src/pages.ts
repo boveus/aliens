@@ -1,7 +1,9 @@
 import { ArrowUpRight, SlidersHorizontal, MapPin, ArrowRight } from 'lucide'
 import { $, all, icon, esc, fmt } from './ui'
+import { coverageSince2010 } from './review'
 import { cover } from './covers'
 import {
+  accessOptions,
   type Case,
   type Sighting,
   type Filters,
@@ -77,6 +79,7 @@ export function renderAnalytics(
 ) {
   const values = [
     filters.q,
+    accessOptions[filters.access as keyof typeof accessOptions],
     filters.country,
     tagLabel(filters.shape),
     filters.phenomenon,
@@ -111,6 +114,7 @@ export function renderAnalytics(
       })
       .join('')}</div>`
   }
+  const recent = coverageSince2010(rows)
   const countries = frequencies(rows, (r) => (r.country === 'Unknown' ? '' : r.country))
   page.innerHTML = `<div class="inner">
     <div class="page-top"><div><h1>Analytics</h1><p>${esc(values.join('  ·  '))}</p></div>
@@ -163,6 +167,26 @@ export function renderAnalytics(
         'day',
         'Only records with a known calendar day.',
       )}
+      ${
+        recent.search.reports
+          ? `<section class="graph recent">
+        <h2>Coverage since 2010</h2><p>Countries and territories in this selection, including featured cases. A map pin can mark a landmark. Sky replay requires a usable viewpoint and local clock.</p>
+        <div class="recent-metrics">${(
+          [
+            ['Search', recent.search],
+            ['Map', recent.map],
+            ['Sky replay', recent.replay],
+          ] as const
+        )
+          .map(
+            ([label, metric]) =>
+              `<div><strong>${metric.countries.length}</strong><span>${label}</span><small>${fmt(metric.reports)} reports</small></div>`,
+          )
+          .join('')}</div>
+        <details><summary>See mapped countries</summary><p>${esc(recent.map.countries.join(' · ') || 'No recent pins in this selection.')}</p></details>
+      </section>`
+          : ''
+      }
       ${coverage(rows, years)}</div>`
     }
       <p class="fine-print">A record can be an archival file, a report or a featured investigation. Several reports may concern the same event. The collections span different places and periods, so the counts cannot measure the probability of seeing a UFO.</p></div>`
@@ -187,6 +211,8 @@ export function about(date = 'current release', records: Sighting[] = []) {
     <p>${a('https://github.com/boveus/aliens/blob/master/docs/historical.md', 'Royal Australian Air Force and UK National Archives')} · Selected Australian tables from 1973 and 1974 and UK archival guides. UK public sector information is covered by the Open Government Licence v3.0. ${a('https://github.com/boveus/aliens/blob/master/docs/sources.md', 'Early reports')} include Smithsonian Air &amp; Space and UFO-Sverige.</p>
     <p>Featured investigations link to their evidence. Research index from ${a('https://aliens.co.il/en/open-data', 'ALIENS magazine')} under ${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}. See ${a('https://github.com/boveus/aliens/blob/master/docs/evidence.md', 'media credits')} for sources and reuse details.</p>
     <p>Contains Parliamentary information licensed under the ${a('https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/', 'Open Parliament Licence v3.0')}.</p>
+    <p>${a('https://github.com/boveus/aliens/blob/master/docs/review.md', 'Data review and methods')} · Reviewed corrections keep original catalog entries and source links. Estimated windows and town centers are labeled. Automatic connections compare times, approximate positions and distinctive features. A connection cannot establish the number of witnesses.</p>
+    <p>${a('https://github.com/boveus/aliens/blob/master/docs/new-sources.md', 'International investigations')} · Adapted from the Australian Transport Safety Bureau under ${a('https://creativecommons.org/licenses/by/3.0/au/', 'CC BY 3.0 Australia')} and ${a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}, and the Japan Meteorological Agency under ${a('https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0', 'PDL 1.0')}. Includes event facts reported by Chile’s SEFAA and the US Department of Defense.</p>
     <h3>Map and sky</h3>
     <p>Adapted place and time zone data from ${a('https://www.geonames.org/', 'GeoNames')} (CC BY 4.0). Basemap from ${a('https://www.naturalearthdata.com', 'Natural Earth')} and US Census via US Atlas. Sky calculations use ${a('https://github.com/cosinekitty/astronomy', 'Astronomy Engine')}.</p>
     <p>${a('https://cneos.jpl.nasa.gov/fireballs/', 'NASA CNEOS fireballs')} and ${a('https://planet4589.org/space/gcat/', 'J. McDowell, General Catalog of Artificial Space Objects')} (launch data adapted under CC BY 4.0). The comparison layers show detected fireballs and launch sites by UTC year. Coverage is partial.</p>

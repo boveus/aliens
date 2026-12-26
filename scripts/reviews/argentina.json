@@ -1,0 +1,947 @@
+{
+  "pilot": {
+    "ciae-2016-012": {
+      "date": "2014-09-20",
+      "page": 12,
+      "skip": "17:00 locates the Sun in a simulation. The clip has no stated capture time."
+    },
+    "ciae-2017-004": {
+      "date": "2017-01-27",
+      "page": 5,
+      "time": "19:00",
+      "window": {
+        "start": "19:00",
+        "end": "20:00",
+        "kind": "estimated",
+        "anchor": "19:00",
+        "label": "Earliest estimate"
+      },
+      "timeBasis": "The observer placed filming somewhere in this local hour. Replay starts at the earliest estimate. The traffic display reads 18:56.",
+      "note": "A camera pointing west recorded a double trail. The observer could only narrow the filming time to an hour."
+    },
+    "ciae-2017-018": {
+      "date": "2017-03-07",
+      "page": 20,
+      "time": "19:10",
+      "timeBasis": "The report dates the photograph to 19:10 local time, equivalent to 22:10 UTC. Other tracking images are an hour either side.",
+      "note": "A photograph over Córdoba showed a high object that investigators compared with a balloon tracked over the city."
+    },
+    "ciae-2018-014": {
+      "date": "2018-03-24",
+      "page": 14,
+      "skip": "20:35 and later times describe a simulated satellite crossing."
+    },
+    "ciae-2018-032": {
+      "date": "2018-09-13",
+      "page": 32,
+      "skip": "The video shows white points crossing the camera view. No local clock is reported."
+    },
+    "ciae-2019-009": {
+      "date": "2019-01-01",
+      "page": 9,
+      "time": "00:22",
+      "timeBasis": "The report gives the local filming time shortly after midnight on New Year’s Day.",
+      "note": "Several small lights moved in the same direction while New Year fireworks were still audible."
+    },
+    "ciae-2019-046": {
+      "date": "2019-04-23",
+      "page": 47,
+      "skip": "A four-minute sighting has no stated start. The ten-minute orbit search and 19:28 sky view are simulations."
+    },
+    "ciae-2020-028": {
+      "date": "2020-01-01",
+      "page": 28,
+      "time": "00:12",
+      "window": {
+        "start": "00:12",
+        "end": "00:16",
+        "kind": "observed",
+        "anchor": "00:12",
+        "label": "First sighting"
+      },
+      "timeBasis": "The report gives both local sighting times shortly after midnight.",
+      "note": "The observer photographed three objects, including an orange paper lantern and a bright white object."
+    },
+    "ciae-2020-032": {
+      "date": "2020-02-12",
+      "page": 33,
+      "time": "22:00",
+      "window": {
+        "start": "22:00",
+        "end": "22:10",
+        "kind": "estimated",
+        "anchor": "22:00",
+        "label": "Recording start"
+      },
+      "timeBasis": "Page 33 gives the local recording start. The estimated end rounds the 9 min 58 s clip on page 32. The 06:40 mark is a video offset.",
+      "note": "A light appeared almost stationary about five degrees above the horizon for nearly ten minutes."
+    },
+    "ciae-2020-038": {
+      "date": "2020-02-21",
+      "page": 38,
+      "time": "04:41",
+      "timeBasis": "The observer gave a local sighting time. The later 04:51 clock belongs to the reconstruction.",
+      "note": "About eight evenly spaced objects crossed toward the northeast in single file."
+    },
+    "ciae-2020-041": {
+      "date": "2020-02-21",
+      "page": 41,
+      "time": "21:20",
+      "timeBasis": "The observer gave this local time in the account.",
+      "note": "The observer counted 22 star-like lights near Orion’s Belt. The formation then disappeared."
+    },
+    "ciae-2020-053": {
+      "date": "2020-04-05",
+      "page": 55,
+      "skip": "The hour-long observation has no explicit clock. The 02:30 sky view is a simulation."
+    },
+    "ciae-2020-063": {
+      "date": "2020-04-16",
+      "page": 64,
+      "time": "19:57",
+      "window": {
+        "start": "19:47",
+        "end": "20:26",
+        "kind": "observed",
+        "anchor": "19:57",
+        "label": "First photograph"
+      },
+      "timeBasis": "Page 63 gives the local viewing interval. Page 64 dates the first photograph to 19:57.",
+      "note": "A low light appeared stationary until about 20:15, then faded from view by 20:26."
+    },
+    "ciae-2020-073": {
+      "date": "2020-04",
+      "page": 73,
+      "skip": "The entry covers more than one night in April. A single observation date cannot be assigned."
+    },
+    "ciae-2020-075": {
+      "date": "2020-04-29",
+      "page": 76,
+      "time": "22:25",
+      "window": {
+        "start": "22:25",
+        "end": "22:55",
+        "kind": "observed",
+        "anchor": "22:25",
+        "label": "First sighting"
+      },
+      "timeBasis": "The report explicitly labels the local start and end of the observation, matching the stated half-hour duration.",
+      "note": "A partly obscured object moved from northwest toward west, ending about ten degrees above the horizon."
+    },
+    "ciae-2020-152": {
+      "date": "2020-10-16",
+      "page": 152,
+      "time": "20:31",
+      "timeBasis": "The report gives the local time when the observer saw the light.",
+      "note": "A low orange light appeared between north and east. A photograph shows it between an upright edge and foliage."
+    },
+    "ciae-2020-162": {
+      "date": "2020-12-06",
+      "page": 162,
+      "time": "01:30",
+      "window": {
+        "start": "01:30",
+        "end": "01:34",
+        "kind": "observed",
+        "anchor": "01:30",
+        "label": "Recording start"
+      },
+      "timeBasis": "The report gives both local capture times for a four-minute sequence.",
+      "note": "During an astrophotography session, a light in the southwest drifted northward and gradually spread out."
+    },
+    "ciae-2020-169": {
+      "date": "2020-12-22",
+      "page": 169,
+      "time": "02:25",
+      "window": {
+        "start": "02:25",
+        "end": "02:28",
+        "kind": "estimated",
+        "anchor": "02:25",
+        "label": "Recording start"
+      },
+      "timeBasis": "The report gives the local recording start. The estimated end adds the reported three minutes of filming.",
+      "note": "A broad light resembling a searchlight moved northwest. The observer began filming after noticing it."
+    },
+    "ciae-2021-005": {
+      "date": "2021-01-04",
+      "page": 5,
+      "skip": "The seconds refer to the predicted visibility of a satellite in the reconstruction."
+    },
+    "ciae-2021-013": {
+      "date": "2016-12-14",
+      "page": 13,
+      "skip": "The heading says December 14 and the weather comparison says November 14. The observation date needs verification."
+    },
+    "ciae-2021-056": {
+      "date": "2021-05-25",
+      "page": 56,
+      "time": "00:00",
+      "zone": "America/Argentina/Cordoba",
+      "window": {
+        "start": "00:00",
+        "end": "01:30",
+        "kind": "observed",
+        "anchor": "00:00",
+        "label": "First sighting"
+      },
+      "timeBasis": "The observer gave both local times. The video covers only 13 seconds of the 90-minute observation.",
+      "note": "A light flashing in changing colors moved slowly across the western sky until obstacles hid it."
+    },
+    "ciae-2021-064": {
+      "date": "2016-12-04",
+      "page": 64,
+      "time": "23:05",
+      "window": {
+        "start": "23:05",
+        "end": "23:30",
+        "kind": "observed",
+        "anchor": "23:05",
+        "label": "Recording start"
+      },
+      "timeBasis": "The report names the local filming interval, consistent with the observer’s 25-minute account.",
+      "note": "A bright object changed color about five degrees above the southwest horizon, then vanished in the same direction."
+    },
+    "ciae-2022-014": {
+      "date": "2017-06-12",
+      "page": 14,
+      "skip": "The numbers are clip offsets for objects crossing the Moon."
+    },
+    "ciae-2022-126": {
+      "date": "2022-11-06",
+      "page": 127,
+      "time": "00:48",
+      "timeBasis": "The report identifies this as the local filming time. It gives no endpoints for the two-hour watch.",
+      "note": "Three lights in a triangular arrangement crossed low in the southern sky, brightened and faded."
+    },
+    "ciae-2023-071": {
+      "date": "2023-03-05",
+      "page": 71,
+      "time": "02:00",
+      "window": {
+        "start": "02:00",
+        "end": "03:00",
+        "kind": "observed",
+        "anchor": "02:00",
+        "label": "First sighting"
+      },
+      "timeBasis": "The observer gave a one-hour local interval for repeated flashes. The camera captured one.",
+      "note": "Repeated flashes appeared very low in the southeast. One light moved right to left, brightened briefly and went dark."
+    },
+    "ciae-2023-144": {
+      "date": "2023-08-30",
+      "page": 144,
+      "time": "04:03",
+      "window": {
+        "start": "03:40",
+        "end": "04:20",
+        "kind": "observed",
+        "anchor": "04:03",
+        "label": "Photograph"
+      },
+      "timeBasis": "The report gives a 40-minute local viewing interval and dates the photograph to 04:03.",
+      "note": "Several lights moved in different directions and faded in the same small area low in the southeastern sky."
+    },
+    "ciae-2024-036": {
+      "date": "2024-05-08",
+      "page": 37,
+      "time": "23:30",
+      "timeBasis": "The observer recalled filming at about 23:30 local time. The camera clock was unset for Argentina and page 38 also mentions 22:30.",
+      "note": "An object with an inverted V pattern climbed almost overhead during a reported 40-minute watch."
+    },
+    "ciae-2024-043": {
+      "date": "2024-06-09",
+      "page": 43,
+      "skip": "The three times are offsets of voices in the two-minute recording."
+    },
+    "ciae-2024-056": {
+      "date": "2024-08-14",
+      "page": 56,
+      "time": "05:00",
+      "window": {
+        "start": "05:00",
+        "end": "07:00",
+        "kind": "observed",
+        "anchor": "05:00",
+        "label": "First sighting"
+      },
+      "timeBasis": "The observer reported both local viewing times.",
+      "note": "Two points of light remained in the same part of the sky for two hours."
+    },
+    "ciae-2025-064": {
+      "date": "2025-12-04",
+      "page": 64,
+      "skip": "The report gives a duration of one minute and times for flight playback. No independent image timestamp appears."
+    }
+  },
+  "expansion": {
+    "ciae-2016-067": {
+      "date": "2016-10-09",
+      "page": 71,
+      "time": "16:06",
+      "timeBasis": "The report dates the photograph to 16:06 local time. The wider hour belongs to a separate account.",
+      "note": "A burst of photographs at an air festival showed an object near an aircraft in one frame."
+    },
+    "ciae-2017-010": {
+      "date": "2016-12-31",
+      "page": 11,
+      "skip": "The proposed start is inferred from a predicted setting time."
+    },
+    "ciae-2018-042": {
+      "date": "2018-12-17",
+      "page": 44,
+      "skip": "These times concern another event in Campo de Mayo."
+    },
+    "ciae-2020-006": {
+      "date": "2020-01-05",
+      "page": 9,
+      "time": "21:08",
+      "timeBasis": "The report explicitly dates both photos to the same local minute. The UTC date falls on the following day.",
+      "note": "A bright point moved left to right close to the Moon’s lower edge in a pair of photographs."
+    },
+    "ciae-2020-016": {
+      "date": "2020-01-05",
+      "page": 16,
+      "time": "21:09",
+      "timeBasis": "The report gives the local sighting time. The observer watched for just under two minutes.",
+      "note": "A steadily moving object faded as it descended toward the northeastern horizon."
+    },
+    "ciae-2020-021": {
+      "date": "2019-03-17",
+      "page": 22,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2020-042": {
+      "date": "2020-02-03",
+      "page": 43,
+      "time": "01:16",
+      "zone": "America/Argentina/Buenos_Aires",
+      "timeBasis": "The observer reported a flash at 01:16 local time. The source image on page 44 carries the same minute.",
+      "note": "A fixed flash appeared in a sequence of 25-second night exposures as the stars moved across the frame."
+    },
+    "ciae-2020-057": {
+      "date": "2020-04-07",
+      "page": 58,
+      "time": "20:20",
+      "timeBasis": "The report gives the local filming time and its equivalent of 23:20 UTC.",
+      "note": "One of the lights switched between red and white. A viewer described a triangular appearance."
+    },
+    "ciae-2020-060": {
+      "date": "2020-01-05",
+      "page": 61,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2020-069": {
+      "date": "2020-04-24",
+      "page": 69,
+      "time": "19:15",
+      "timeBasis": "The observer reported this local start time.",
+      "note": "A line of objects moved from southwest to northeast."
+    },
+    "ciae-2020-070": {
+      "date": "2020-04-20",
+      "page": 71,
+      "time": "23:30",
+      "window": {
+        "start": "23:00",
+        "end": "23:30",
+        "kind": "estimated",
+        "anchor": "23:30",
+        "label": "Last sighting"
+      },
+      "timeBasis": "The report gives the local end time. The estimated start subtracts the roughly 30 minutes reported on page 70.",
+      "note": "A multicolored light descended slowly in the west until buildings obscured it."
+    },
+    "ciae-2020-072": {
+      "date": "2020-04-28",
+      "page": 72,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2020-081": {
+      "date": "2020-05-03",
+      "page": 81,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2020-088": {
+      "date": "2020-05-04",
+      "page": 88,
+      "time": "04:17",
+      "window": {
+        "start": "04:17",
+        "end": "04:20",
+        "kind": "estimated",
+        "anchor": "04:17",
+        "label": "First sighting"
+      },
+      "timeBasis": "The observer gave the local start time. The estimated end adds three minutes of reported visibility.",
+      "note": "A yellow-orange light appeared to switch off after three minutes."
+    },
+    "ciae-2020-093": {
+      "date": "2020-05-06",
+      "page": 93,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2020-097": {
+      "date": "2020-05-11",
+      "page": 97,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2020-098": {
+      "date": "2020-05-13",
+      "page": 98,
+      "skip": "The account refers to minutes before a simulation clock and another observer."
+    },
+    "ciae-2020-104": {
+      "date": "2019-07-02",
+      "page": 106,
+      "time": "17:46",
+      "timeBasis": "The report reads the local capture time from photograph metadata.",
+      "note": "A crescent-shaped image became visible on review of a solar eclipse photograph taken through tree branches."
+    },
+    "ciae-2020-111": {
+      "date": "2020-05-11",
+      "page": 112,
+      "time": "22:30",
+      "zone": "America/Argentina/Tucuman",
+      "window": {
+        "start": "22:00",
+        "end": "23:00",
+        "kind": "estimated",
+        "anchor": "22:30",
+        "label": "Interval midpoint"
+      },
+      "timeBasis": "The observer placed a 20-minute sighting somewhere in this local hour. Replay uses the midpoint chosen by the investigators.",
+      "note": "A light over a hill in the west shifted between red, blue and orange before disappearing."
+    },
+    "ciae-2020-117": {
+      "date": "2019-12-22",
+      "page": 117,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2020-118": {
+      "date": "2020-06-09",
+      "page": 119,
+      "time": "01:10",
+      "timeBasis": "The report gives a local sighting time during a five-minute watch.",
+      "note": "The observer recorded three videos of a light that appeared to hold its position."
+    },
+    "ciae-2020-124": {
+      "date": "2020-05-27",
+      "page": 124,
+      "skip": "This is a recording offset."
+    },
+    "ciae-2020-126": {
+      "date": "2020-06-15",
+      "page": 127,
+      "time": "20:10",
+      "timeBasis": "The report gives the local filming time and its equivalent of 23:10 UTC.",
+      "note": "The observer described a dark metallic oval with several lights, some of them flashing."
+    },
+    "ciae-2020-141": {
+      "date": "2018-12-24",
+      "page": 141,
+      "skip": "The narrative gives 17:00 and a separate 17:30–18:00 interval."
+    },
+    "ciae-2020-157": {
+      "date": "2020-11-16",
+      "page": 159,
+      "time": "15:35",
+      "zone": "America/Argentina/Buenos_Aires",
+      "timeBasis": "The report gives the local sighting time between two hourly weather readings.",
+      "note": "After spotting the object, the observer retrieved a camera and recorded two minutes of close-up footage."
+    },
+    "ciae-2020-165": {
+      "date": "2020-12-22",
+      "page": 166,
+      "time": "02:23",
+      "window": {
+        "start": "02:23",
+        "end": "02:24",
+        "kind": "observed",
+        "anchor": "02:23",
+        "label": "First photograph"
+      },
+      "timeBasis": "The report gives local times for two separate 20-second exposures. Page 167 confirms the UTC equivalents.",
+      "note": "A bright object moved north-northwest in a pair of night-sky photographs."
+    },
+    "ciae-2021-009": {
+      "date": "2019-02-24",
+      "page": 10,
+      "time": "22:39",
+      "zone": "America/Argentina/Salta",
+      "window": {
+        "start": "22:39",
+        "end": "22:41",
+        "kind": "observed",
+        "anchor": "22:39",
+        "label": "First photograph"
+      },
+      "timeBasis": "The report ties this local interval to four photographs taken over two minutes.",
+      "note": "Four exposures of the Milky Way revealed a luminous streak when processed."
+    },
+    "ciae-2021-030": {
+      "date": "2021-02-18",
+      "page": 31,
+      "time": "16:46",
+      "zone": "America/Argentina/Buenos_Aires",
+      "timeBasis": "The report gives the local sighting time between two hourly weather readings.",
+      "note": "A slow object followed a straight path. Its color appeared to change against clouds."
+    },
+    "ciae-2021-032": {
+      "date": "2021-02-20",
+      "page": 32,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2021-038": {
+      "date": "2021-03-07",
+      "page": 38,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2021-041": {
+      "date": "2021-03-24",
+      "page": 42,
+      "skip": "The comparison uses February 12 and the heading gives March 24."
+    },
+    "ciae-2021-045": {
+      "date": "2021-04-12",
+      "page": 46,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2021-047": {
+      "date": "2021-05-01",
+      "page": 49,
+      "skip": "The time refers to a reentry on a different day."
+    },
+    "ciae-2021-051": {
+      "date": "2021-05-09",
+      "page": 52,
+      "time": "06:28",
+      "timeBasis": "The report names the local filming time.",
+      "note": "During playback of a landscape video, the observer noticed a faint, steady light approaching from the right."
+    },
+    "ciae-2021-053": {
+      "date": "2020-11-19",
+      "page": 54,
+      "time": "17:30",
+      "timeBasis": "The report separates the local sighting time from two hourly weather readings.",
+      "note": "A white object traveled in a straight line at a steady speed."
+    },
+    "ciae-2021-059": {
+      "date": "2021-06-11",
+      "page": 60,
+      "skip": "The stated clocks concern June 7, 9 and 10. The heading gives June 11."
+    },
+    "ciae-2021-062": {
+      "date": "2021-06-19",
+      "page": 62,
+      "time": "01:00",
+      "timeBasis": "The first video was recorded at 01:00 local time. A second account concerns July.",
+      "note": "An observer reported a light that appeared to vary in size and recorded two short clips on separate nights."
+    },
+    "ciae-2021-068": {
+      "date": "2021-08-20",
+      "page": 69,
+      "time": "18:11",
+      "timeBasis": "The report gives the local photograph time and its equivalent of 21:11 UTC.",
+      "note": "A slightly elongated white object left a white streak in the photograph."
+    },
+    "ciae-2022-009": {
+      "date": "2021-09-25",
+      "page": 10,
+      "skip": "Weather and motion traces alone cannot establish the target recording time."
+    },
+    "ciae-2022-020": {
+      "date": "2021-12-17",
+      "page": 20,
+      "time": "20:29",
+      "timeBasis": "The report dates the photograph to this local minute. The hour-long watch has no stated endpoints.",
+      "note": "A point of light remained visible for an hour until a building obscured it."
+    },
+    "ciae-2022-033": {
+      "date": "2022-03-20",
+      "page": 33,
+      "skip": "The account and analysis give different intervals, including different end times."
+    },
+    "ciae-2022-044": {
+      "date": "2022-04-04",
+      "page": 45,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2022-048": {
+      "date": "2022-05-14",
+      "page": 48,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2022-050": {
+      "date": "2022-05-18",
+      "page": 51,
+      "time": "19:27",
+      "window": {
+        "start": "19:27",
+        "end": "19:28",
+        "kind": "observed",
+        "anchor": "19:27",
+        "label": "Recording start"
+      },
+      "timeBasis": "The observer reported this local filming interval. The recording lasts one minute.",
+      "note": "A line of faint lights crossed the sky in formation."
+    },
+    "ciae-2022-052": {
+      "date": "2022-04-30",
+      "page": 53,
+      "time": "23:24",
+      "timeBasis": "The observer supplied this local observation time.",
+      "note": "A distant light appeared stationary in both a photograph and a video."
+    },
+    "ciae-2022-054": {
+      "date": "2022-05-18",
+      "page": 54,
+      "time": "19:26",
+      "timeBasis": "The report identifies the local sighting time. Filming lasted 42 seconds.",
+      "note": "What first appeared to be one object resolved into a row of moving lights."
+    },
+    "ciae-2022-056": {
+      "date": "2022-05-18",
+      "page": 57,
+      "skip": "A simulation is dated 19:29. The text switches between still photography and filming."
+    },
+    "ciae-2022-058": {
+      "date": "2022-05-18",
+      "page": 59,
+      "time": "19:27",
+      "timeBasis": "The observer reported this local filming time.",
+      "note": "An enlarged area of the recording revealed a line of lights moving together."
+    },
+    "ciae-2022-077": {
+      "date": "2022-03-13",
+      "page": 77,
+      "time": "05:37",
+      "timeBasis": "The report gives one local sighting time for a watch lasting about an hour.",
+      "note": "A photograph shows a low point of light near the level of the streetlights."
+    },
+    "ciae-2022-079": {
+      "date": "2022-03-01",
+      "page": 79,
+      "time": "04:50",
+      "zone": "America/Argentina/Buenos_Aires",
+      "window": {
+        "start": "04:50",
+        "end": "05:10",
+        "kind": "estimated",
+        "anchor": "04:50",
+        "label": "First sighting"
+      },
+      "timeBasis": "The report gives the local start. The estimated end adds 20 minutes until the observer left.",
+      "note": "A bright point and a dimmer companion appeared toward the east-southeast. The light remained visible when the observer left."
+    },
+    "ciae-2022-083": {
+      "date": "2022-08-14",
+      "page": 83,
+      "time": "18:57",
+      "zone": "America/Argentina/Cordoba",
+      "timeBasis": "The report gives the local video capture time.",
+      "note": "An irregularly flashing light appeared about ten degrees above the horizon in the direction of travel."
+    },
+    "ciae-2022-087": {
+      "date": "2022-08-09",
+      "page": 87,
+      "time": "04:30",
+      "window": {
+        "start": "04:30",
+        "end": "05:30",
+        "kind": "estimated",
+        "anchor": "04:30",
+        "label": "First sighting"
+      },
+      "timeBasis": "The report gives the local start. The estimated end adds the hour spent watching.",
+      "note": "A light in the east remained visible when the observer left. The video captures 34 seconds."
+    },
+    "ciae-2022-092": {
+      "date": "2022-08-24",
+      "page": 92,
+      "time": "08:30",
+      "timeBasis": "The report identifies 08:30 as the local recording time, also the time of a weather balloon release.",
+      "note": "A video lasting three and a half minutes shows a white object traveling straight at a constant speed."
+    },
+    "ciae-2022-105": {
+      "date": "2022-10-06",
+      "page": 105,
+      "time": "19:59",
+      "zone": "America/Argentina/Mendoza",
+      "timeBasis": "The video metadata gives 19:59:47 local time. Replay uses the recorded minute.",
+      "note": "A low point of light appeared almost directly below the Moon and stayed in the same sector of the sky."
+    },
+    "ciae-2022-109": {
+      "date": "2017-02-26",
+      "page": 111,
+      "skip": "The simulation date differs from the heading."
+    },
+    "ciae-2022-114": {
+      "date": "2022-11-02",
+      "page": 114,
+      "skip": "The interval crosses midnight. The video belongs to the next calendar day."
+    },
+    "ciae-2022-119": {
+      "date": "2022-11-02",
+      "page": 119,
+      "skip": "Multiple clips cover separate nights, with additional conflicting clocks."
+    },
+    "ciae-2022-124": {
+      "date": "2022-11-03",
+      "page": 125,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2022-132": {
+      "date": "2022-10-29",
+      "page": 133,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2022-138": {
+      "date": "2022-11-18",
+      "page": 138,
+      "time": "00:21",
+      "zone": "America/Argentina/Buenos_Aires",
+      "timeBasis": "The report dates the start to 00:21:48 local time. Replay uses the recorded minute.",
+      "note": "A light low toward the northwest remained visible for more than two hours."
+    },
+    "ciae-2023-008": {
+      "date": "2022-11-27",
+      "page": 8,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-016": {
+      "date": "2023-01-24",
+      "page": 16,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-026": {
+      "date": "2023-02-01",
+      "page": 26,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-039": {
+      "date": "2022-01-14",
+      "page": 39,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-041": {
+      "date": "2023-02-09",
+      "page": 42,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-046": {
+      "date": "2023-02-12",
+      "page": 46,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-047": {
+      "date": "2023-02-15",
+      "page": 47,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-067": {
+      "date": "2023-02-27",
+      "page": 67,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-076": {
+      "date": "2023-03-16",
+      "page": 76,
+      "skip": "The opening time is malformed as 02:400. A separate simulation covers a shorter interval."
+    },
+    "ciae-2023-080": {
+      "date": "2023-03-18",
+      "page": 80,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-082": {
+      "date": "2023-03-17",
+      "page": 85,
+      "time": "23:36",
+      "zone": "America/Argentina/Buenos_Aires",
+      "timeBasis": "The report explicitly gives the local time of the video taken in flight.",
+      "note": "Lights appeared and disappeared within a narrow sector of sky seen from an aircraft over Darregueira."
+    },
+    "ciae-2023-088": {
+      "date": "2015-01-10",
+      "page": 88,
+      "skip": "These are clip offsets in seconds."
+    },
+    "ciae-2023-100": {
+      "date": "2023-02-12",
+      "page": 100,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-102": {
+      "date": "2023-06-08",
+      "page": 102,
+      "skip": "The comparison uses June 6 and the heading gives June 8."
+    },
+    "ciae-2023-105": {
+      "date": "2023-06-17",
+      "page": 105,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-108": {
+      "date": "2023-05-14",
+      "page": 109,
+      "time": "18:00",
+      "window": {
+        "start": "18:00",
+        "end": "19:00",
+        "kind": "estimated",
+        "anchor": "18:00",
+        "label": "Earliest estimate"
+      },
+      "timeBasis": "The observer placed a 40-minute watch within this local hour. Replay starts at the earliest estimate.",
+      "note": "One of two objects swayed from side to side and up and down. The observer recorded 58 seconds of video."
+    },
+    "ciae-2023-112": {
+      "date": "2022-04-27",
+      "page": 112,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-118": {
+      "date": "2023-08-09",
+      "page": 118,
+      "skip": "The hours span several early-morning observations."
+    },
+    "ciae-2023-120": {
+      "date": "2021-05-12",
+      "page": 120,
+      "time": "08:41",
+      "zone": "America/Argentina/Buenos_Aires",
+      "timeBasis": "The observer reported this local sighting time. The wider interval concerns weather balloon launches.",
+      "note": "A white, round-looking object moved slowly along a straight path for several minutes."
+    },
+    "ciae-2023-122": {
+      "date": "2023-08-14",
+      "page": 123,
+      "time": "19:57",
+      "zone": "America/Argentina/Cordoba",
+      "timeBasis": "The report identifies this as the local recording time on pages 123 and 124.",
+      "note": "A star-like light followed a straight, steady path and appeared in a two-second clip."
+    },
+    "ciae-2023-152": {
+      "date": "2023-10-08",
+      "page": 153,
+      "time": "19:00",
+      "timeBasis": "The report estimates the local capture time at around 19:00.",
+      "note": "Two bright, elongated objects appeared as short white streaks pointing in slightly different directions."
+    },
+    "ciae-2023-155": {
+      "date": "2023-10-13",
+      "page": 157,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2023-174": {
+      "date": "2021-05-19",
+      "page": 175,
+      "skip": "These are clip offsets in seconds."
+    },
+    "ciae-2024-013": {
+      "date": "2024-01-12",
+      "page": 13,
+      "time": "02:22",
+      "window": {
+        "start": "02:22",
+        "end": "02:23",
+        "kind": "observed",
+        "anchor": "02:22",
+        "label": "First photograph"
+      },
+      "timeBasis": "The local interval covers the photographs. The observer watched for half an hour, with no stated start or end.",
+      "note": "Several lights moved in different directions in the same part of the sky and abruptly went dark."
+    },
+    "ciae-2024-017": {
+      "date": "2024-01-01",
+      "page": 17,
+      "time": "00:15",
+      "timeBasis": "The report dates the local recording to 15 minutes after New Year’s midnight.",
+      "note": "The observer saw one light and noticed several more when reviewing the video."
+    },
+    "ciae-2024-021": {
+      "date": "2023-12-26",
+      "page": 21,
+      "skip": "This clock describes the position of the Moon."
+    },
+    "ciae-2024-045": {
+      "date": "2024-06-16",
+      "page": 46,
+      "time": "12:47",
+      "timeBasis": "The report gives the local sighting time between two hourly weather readings.",
+      "note": "A dark, nearly spherical object with uneven edges moved slowly in a straight line for two minutes."
+    },
+    "ciae-2024-053": {
+      "date": "2024-08-05",
+      "page": 54,
+      "time": "18:15",
+      "zone": "America/Argentina/Cordoba",
+      "timeBasis": "The report names the local capture time of the photograph.",
+      "note": "A triangular object with a point facing left appeared when a processed photograph was reviewed."
+    },
+    "ciae-2024-060": {
+      "date": "2024-08-21",
+      "page": 60,
+      "time": "19:35",
+      "timeBasis": "The observer supplied the local sighting time.",
+      "note": "A video shows a light that seemed stationary low in the western sky."
+    },
+    "ciae-2024-065": {
+      "date": "2024-09-08",
+      "page": 65,
+      "time": "19:58",
+      "timeBasis": "The observer supplied a local time for the three-minute sighting. Its endpoints are unspecified.",
+      "note": "A light low toward the west appeared stationary, then vanished during filming."
+    },
+    "ciae-2024-075": {
+      "date": "2024-12-08",
+      "page": 77,
+      "time": "20:55",
+      "timeBasis": "The report gives the mean local time of three photos. Individual capture times are unspecified.",
+      "note": "A bright object near the Moon emerged on review of three phone photographs."
+    },
+    "ciae-2024-079": {
+      "date": "2024-12-16",
+      "page": 79,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    },
+    "ciae-2024-087": {
+      "date": "2024-12-19",
+      "page": 87,
+      "time": "21:00",
+      "zone": "America/Argentina/Buenos_Aires",
+      "timeBasis": "The observer supplied this local time. Visibility continued beyond the end of the watch.",
+      "note": "A stationary light low in the west was still visible when the observer left."
+    },
+    "ciae-2024-091": {
+      "date": "2022-02-18",
+      "page": 91,
+      "time": "12:26",
+      "timeBasis": "The writer gave the local impact time for the day before the email was sent.",
+      "note": "A resident reported that a red-hot object fell from the sky and struck a roof."
+    },
+    "ciae-2025-006": {
+      "date": "2025-01",
+      "page": 6,
+      "skip": "The entry covers several January nights."
+    },
+    "ciae-2025-017": {
+      "date": "2025-03-01",
+      "page": 18,
+      "skip": "The UTC conversion dates a spacecraft position."
+    },
+    "ciae-2025-019": {
+      "date": "2025-03-10",
+      "page": 19,
+      "time": "19:30",
+      "timeBasis": "The report explicitly dates the recording to this local minute.",
+      "note": "A video shows a white trail lit by the setting Sun."
+    },
+    "ciae-2025-036": {
+      "date": "2025-02-21",
+      "page": 37,
+      "skip": "No separate observation or capture time established from the comparison clock."
+    }
+  }
+}

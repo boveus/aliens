@@ -1,0 +1,80 @@
+{
+  "mod-1999-04-48": [
+    {
+      "id": "mod-1999-04-50",
+      "reason": "Same approximate location · Same minute · Shared features · white, green, red"
+    },
+    {
+      "id": "mod-1999-04-51",
+      "reason": "Estimated locations 2 km apart · Same minute · Shared features · green, red"
+    }
+  ],
+  "mod-1999-04-50": [
+    {
+      "id": "mod-1999-04-48",
+      "reason": "Same approximate location · Same minute · Shared features · white, green, red"
+    },
+    {
+      "id": "mod-1999-04-51",
+      "reason": "Estimated locations 2 km apart · Same minute · Shared features · flickering, green, red"
+    }
+  ],
+  "mod-2000-02-28": [
+    {
+      "id": "mod-2000-02-29",
+      "reason": "Same approximate location · Same minute · Shared features · sphere, seahorse"
+    }
+  ],
+  "mod-2000-02-29": [
+    {
+      "id": "mod-2000-02-28",
+      "reason": "Same approximate location · Same minute · Shared features · sphere, seahorse"
+    }
+  ],
+  "mod-1999-04-51": [
+    {
+      "id": "mod-1999-04-48",
+      "reason": "Estimated locations 2 km apart · Same minute · Shared features · green, red"
+    },
+    {
+      "id": "mod-1999-04-50",
+      "reason": "Estimated locations 2 km apart · Same minute · Shared features · flickering, green, red"
+    }
+  ],
+  "gep-20250826-b": [
+    {
+      "id": "gep-20250826-a",
+      "reason": "Estimated locations 34 km apart · Times within 1 min · Shared features · horizontal row, sequential lights"
+    }
+  ],
+  "gep-20250826-a": [
+    {
+      "id": "gep-20250826-b",
+      "reason": "Estimated locations 34 km apart · Times within 1 min · Shared features · horizontal row, sequential lights"
+    }
+  ],
+  "mod-1999-01-54": [
+    {
+      "id": "mod-1999-01-52",
+      "reason": "Estimated locations 13 km apart · Times within 5 min · Shared features · circle, white"
+    }
+  ],
+  "mod-1999-01-52": [
+    {
+      "id": "mod-1999-01-54",
+      "reason": "Estimated locations 13 km apart · Times within 5 min · Shared features · circle, white"
+    }
+  ],
+  "mod-2005-02-32": [
+    {
+      "id": "mod-2005-02-33",
+      "reason": "Estimated locations 33 km apart · Times within 5 min · Shared features · circle, white"
+    }
+  ],
+  "mod-2005-02-33": [
+    {
+      "id": "mod-2005-02-32",
+      "reason": "Estimated locations 33 km apart · Times within 5 min · Shared features · circle, white"
+    }
+  ]
+}

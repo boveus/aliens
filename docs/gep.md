@@ -21,9 +21,13 @@ The importer excludes 4,883 identified or out-of-scope entries, 266 without obse
 ## Locations, times and accounts
 
 - The importer uses the observation date, preserving year or month precision when appropriate. It ignores postal codes and uses a unique town match within the named German or Austrian state. [GeoNames cities500](https://download.geonames.org/export/dump/) supplies the adapted town centers and time zones under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A district suffix after the town does not imply district-level precision.
-- Of the selected records, 1,234 map to towns. Of those, 842 also have a day and usable clock time. A conflict between a mapped full date's local clock, historic zone, stated standard or summer time, or UTC clock disables the time. Ambiguous and nonexistent local times likewise stay empty.
+- In the raw index, 1,234 map to towns. Of those, 842 also have a day and usable clock time. A conflict between a mapped full date's local clock, historic zone, stated standard or summer time, or UTC clock disables the time. Ambiguous and nonexistent local times likewise stay empty.
 - The site includes 1,124 original German accounts with whitespace normalized. The provider excludes identifying reporter data. The importer also withholds accounts with possible contact details, addresses or names with initials. Missing text has no effect on a record's source link.
 - [Descriptive tags](sources.md#reading-the-tags) use original German terms. A Hynek `NL` code supplies a reported light. The classification of the cause is independent of the appearance.
+
+## Other countries
+
+The [locality review](review.md#international-coverage) adds 61 pins and 43 replays in a [separate file](../public/data/international-review.json) with the same attribution and license. The combined total is 1,295 mapped and 885 replayable. The [reviewed matches](../scripts/reviews/international.tsv) include reference, country, original region and place, GeoNames ID, feature name, approximate coordinates, time zone and the role of each pin. Preserve the GEP credit and [CDLA Permissive 1.0](https://cdla.dev/permissive-1-0/) notice when using these matches. Adapted coordinates and time zones are from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Updating
 

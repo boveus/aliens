@@ -14,10 +14,12 @@ import { spawnSync } from 'node:child_process'
 import { delimiter, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
+import reviews from '../src/reviews.json' with { type: 'json' }
 import catalogs from '../src/catalogs.json' with { type: 'json' }
 
 const { values: options } = parseArgs({
   options: {
+    'accept-review-changes': { type: 'boolean' },
     cached: { type: 'boolean' },
     'dry-run': { type: 'boolean' },
   },
@@ -25,9 +27,12 @@ const { values: options } = parseArgs({
 const root = fileURLToPath(new URL('../', import.meta.url))
 const cache = join(root, '.cache')
 const published = join(root, 'public/data')
-const generated = catalogs.filter(({ name }) => name !== 'early')
+const manual = ['early', 'international']
+const generated = catalogs.filter(({ name }) => !manual.includes(name))
 const files = [
   ...generated.flatMap(({ name, accounts }) => (accounts ? [name, accounts] : [name])),
+  ...reviews.map((name) => name + '-review'),
+  'related',
   'sky-events',
   'sky-places',
   'sky-stars',
@@ -43,7 +48,7 @@ const path = (directory, name) => join(directory, name + '.json')
 const read = (directory, name) => JSON.parse(readFileSync(path(directory, name), 'utf8'))
 
 function run(command, args, stage) {
-  const env = { ...process.env, ALIENS_DATA_DIR: stage }
+  const env = { ...process.env, PYTHONDONTWRITEBYTECODE: '1', ALIENS_DATA_DIR: stage }
   const lib = join(cache, 'archive/lib')
   if (existsSync(lib) && !process.env.PYTHON && !existsSync(venv)) {
     env.PYTHONPATH = [lib, env.PYTHONPATH].filter(Boolean).join(delimiter)
@@ -115,19 +120,35 @@ function refresh(stage) {
     .join('\n')
   run(python, ['scripts/sky-data.py', ...(options.cached ? ['--cached'] : [])], stage)
   // Validate the hand-reviewed files without regenerating them.
-  for (const name of ['cases', 'early']) copyFileSync(path(published, name), path(stage, name))
-  run(python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_appearance.py'], stage)
-  const after = summarize(stage)
+  for (const name of ['cases', ...catalogs.map((c) => c.name).filter((n) => manual.includes(n))])
+    copyFileSync(path(published, name), path(stage, name))
+  for (const key of reviews) {
+    const mode = options.cached ? '--cached' : '--refresh'
+    console.log(run(python, ['scripts/' + key + '_review.py', mode], stage).trim())
+  }
+  run(python, ['-m', 'unittest', 'discover', '-s', 'tests'], stage)
+  const { summary, changes, losses, mappedCountriesSince2010 } = JSON.parse(
+    run(process.execPath, ['--experimental-strip-types', 'scripts/insights.ts'], stage),
+  )
+  for (const message of [...changes, ...losses]) console.log(message)
+  const after = { ...summarize(stage), ...summary }
   const archivedOn = statSync(join(cache, 'archive/bb.json')).mtime.toISOString().slice(0, 10)
-  writeFileSync(path(stage, 'snapshot'), JSON.stringify({ archivedOn, ...after }, null, 2) + '\n')
+  writeFileSync(
+    path(stage, 'snapshot'),
+    JSON.stringify({ archivedOn, ...after, mappedCountriesSince2010 }, null, 2) + '\n',
+  )
   run(
     process.execPath,
-    ['--experimental-strip-types', '--test', 'tests/archive.test.ts', 'tests/sky.test.ts'],
+    [
+      '--experimental-strip-types',
+      '--test',
+      'tests/archive.test.ts',
+      'tests/sky.test.ts',
+      'tests/review.test.ts',
+    ],
     stage,
   )
-  const before = files.slice(0, -1).every((name) => existsSync(path(published, name)))
-    ? summarize(published)
-    : {}
+  const before = existsSync(path(published, 'snapshot')) ? read(published, 'snapshot') : {}
   const changed = files.filter(
     (name) =>
       !existsSync(path(published, name)) ||
@@ -151,7 +172,13 @@ function refresh(stage) {
         .join(' · '),
   )
   if (!changed.length) return console.log('All snapshots are unchanged.')
-  if (!options['dry-run']) install(stage, changed)
+  if (!options['dry-run']) {
+    if (losses.length && !options['accept-review-changes'])
+      throw new Error(
+        'Prior review values or country coverage would change. Check the differences before using --accept-review-changes.',
+      )
+    install(stage, changed)
+  }
   console.log(
     (options['dry-run'] ? 'Would update ' : 'Updated ') + changed.map((s) => s + '.json').join(', '),
   )

@@ -69,13 +69,37 @@ export function distance(a: Pick<Location, 'lat' | 'lon'>, b: Pick<Location, 'la
   return 12742 * Math.asin(Math.sqrt(Math.min(1, h)))
 }
 
-export function compareEvents(events: SkyEvent[], location: Location, ms: number) {
+// Resolve wall-clock boundaries once, then step through actual elapsed minutes.
+// An earlier end means the next calendar day, which need not be 24 hours later.
+export function resolveWindow(date: string, start: string, end: string, zone: string, anchor = start) {
+  if (start === end) throw new RangeError('Choose different start and end times.')
+  const next = Temporal.PlainDate.from(date).add({ days: 1 }).toString()
+  function resolve(clock: string) {
+    const choices = timesFor(end < start && clock < start ? next : date, clock, zone)
+    if (choices.length !== 1)
+      throw new RangeError(
+        choices.length
+          ? 'A window boundary occurs twice. Choose an unambiguous time or investigate each occurrence separately.'
+          : 'Clocks skipped a time in this selection. Choose a different boundary.',
+      )
+    return choices[0]
+  }
+  const from = resolve(start),
+    to = resolve(end),
+    focus = resolve(anchor)
+  if (focus.epochMilliseconds < from.epochMilliseconds || focus.epochMilliseconds > to.epochMilliseconds)
+    throw new RangeError('The evidence time is outside the observation window.')
+  return { from, to, focus, duration: from.until(to).total('minutes') }
+}
+
+export function compareEvents(events: SkyEvent[], location: Location, ms: number, end = ms) {
   const matches = []
   for (const e of events) {
-    const minutes = (Date.parse(e.date + 'T' + e.time + ':00Z') - ms) / 60000
+    const stamp = Date.parse(e.date + 'T' + e.time + ':00Z')
+    const minutes = (stamp - Math.max(ms, Math.min(end, stamp))) / 60000
     if (Math.abs(minutes) > 60) continue
     const km = distance(location, e)
-    if (km <= 1500) matches.push({ ...e, km, minutes })
+    if (km <= 1500) matches.push({ ...e, km, minutes, inside: minutes === 0 })
   }
   return matches.sort((a, b) => Math.abs(a.minutes) - Math.abs(b.minutes) || a.km - b.km)
 }
@@ -106,6 +130,30 @@ export function calculateSky(location: Location, instant: Date) {
           .sort((a, b) => a.magnitude - b.magnitude)[0]
       : undefined
   return { observer, light, positions, brightest }
+}
+
+// Short windows use every minute. Keep a bounded cost for day-long comparisons.
+export function skyMotion(location: Location, window: ReturnType<typeof resolveWindow>) {
+  const step = Math.max(1, Math.ceil(window.duration / 120))
+  const offsets = new Set([0, window.from.until(window.focus).total('minutes'), window.duration])
+  for (let i = step; i < window.duration; i += step) offsets.add(i)
+  const samples = [...offsets]
+    .sort((a, b) => a - b)
+    .map((minute) => {
+      const instant = new Date(window.from.epochMilliseconds + minute * 60000)
+      return calculateSky(location, instant).positions
+    })
+  return {
+    step,
+    bodies: samples[0]
+      .map(({ name, altitude }, i) => ({
+        name,
+        start: altitude,
+        end: samples.at(-1)![i].altitude,
+        highest: Math.max(...samples.map((sample) => sample[i].altitude)),
+      }))
+      .sort((a, b) => b.highest - a.highest),
+  }
 }
 
 export function cityAt(data: PlaceSnapshot, [city, area, zone, lat, lon]: CityRow): Location {

@@ -2,6 +2,8 @@
 
 These two collections contribute **12,997 dated records**. A record is one catalog file or one row in a report table. Several records can describe the same event. The counts measure reporting and archival coverage.
 
+The table describes the raw imports. The [UK place review](uk-pilot.md) adds 349 map pins and 323 replayable records. The [Blue Book scan pilot](bluebook-pilot.md) adds 9 replays. The site applies these in memory and keeps the raw data intact.
+
 | Source | Years | Input records | Included | Mapped | Full date, time and map location |
 | --- | --- | ---: | ---: | ---: | ---: |
 | US National Archives, Project Blue Book | 1947–1969 | 10,622 | 10,275 | 5,830 | 0 |

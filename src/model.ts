@@ -1,4 +1,19 @@
+export type ObservationWindow = {
+  start: string
+  end: string
+  kind: 'observed' | 'estimated'
+  anchor?: string
+  label?: string
+}
 export type Sighting = {
+  window?: ObservationWindow
+  times?: string[]
+  locationBasis?: string
+  timeBasis?: string
+  contextOnly?: boolean
+  evidenceUrl?: string
+  original?: Sighting
+  related?: { id: string; reason: string }[]
   id: string
   place: string
   region: string
@@ -43,6 +58,7 @@ export type Filters = {
   start: number
   end: number
   day: string
+  access?: string
 }
 export const shapes = [
   'Circle',
@@ -109,12 +125,22 @@ export function dateText(date: string, short = false) {
   if (!month) return y
   return d ? (short ? `${+d} ${month} ${y}` : `${month} ${+d}, ${y}`) : month + ' ' + y
 }
+export const accessOptions = {
+  mapped: 'Mapped sightings',
+  replay: 'Sky replay available',
+  window: 'Observation window',
+  related: 'Possible connections',
+}
 export function matches(r: Sighting, text: string, f: Filters, words: string[]) {
   return (
     (!f.country || f.country === r.country) &&
     (!f.source || f.source === r.source) &&
     (!f.shape || f.shape === r.shape) &&
     (!f.phenomenon || !!r.phenomena?.includes(f.phenomenon)) &&
+    (!f.access ||
+      (f.access === 'mapped' && mapped(r)) ||
+      (f.access === 'related' && !!r.related?.length) ||
+      (validTime(r) && (f.access === 'replay' || (f.access === 'window' && !!r.window)))) &&
     (!f.day || f.day === r.date) &&
     words.every((w) => text.includes(w))
   )
@@ -128,7 +154,7 @@ export function frequencies(rows: Sighting[], key: (r: Sighting) => string) {
   return [...counts.entries()].sort(([a, n], [b, m]) => m - n || a.localeCompare(b))
 }
 export function validTime(r: Sighting) {
-  return mapped(r) && r.date.length === 10 && !!r.time
+  return mapped(r) && !r.contextOnly && r.date.length === 10 && !!r.time && !!r.zone
 }
 export function periodFilter(rows: Sighting[], f: Filters) {
   return rows.filter((r) => year(r) >= f.start && year(r) <= f.end)

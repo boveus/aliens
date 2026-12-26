@@ -17,7 +17,7 @@ import {
   Telescope,
 } from 'lucide'
 import { $, all, data, esc, icon } from './ui'
-import { dateText } from './model'
+import { dateText, type ObservationWindow } from './model'
 import {
   calculateSky,
   citySearch,
@@ -28,6 +28,8 @@ import {
   meteorSource,
   normalized,
   timesFor,
+  resolveWindow,
+  skyMotion,
   type EventSnapshot,
   type Location,
   type PlaceSnapshot,
@@ -37,7 +39,15 @@ import {
 import { drawChart } from './sky-chart'
 import './sky.css'
 
-type Preset = Omit<Location, 'zone'> & { zone?: string; date: string; time: string }
+type Preset = Omit<Location, 'zone'> & {
+  zone?: string
+  date: string
+  time: string
+  window?: ObservationWindow
+  times?: string[]
+  timeBasis?: string
+  locationBasis?: string
+}
 type Sky = ReturnType<typeof calculateSky>
 const example = {
   place: 'Cocoa Beach, Florida',
@@ -104,6 +114,11 @@ function skyForm() {
             <input type="date" id="sky-date" min="1600-01-01" max="2200-12-31" required>
             <input aria-label="Local time" type="time" id="sky-time" required>
           </div>
+          <div class="sky-end">
+            <button type="button" aria-expanded="false" aria-controls="sky-end">+ Add an end time</button>
+            <label hidden>End time<input id="sky-end" type="time" disabled required></label>
+            <small hidden>An earlier end time means the following day.</small>
+          </div>
           <label class="sky-fold" hidden>This time occurs twice. Choose the offset.
             <select id="sky-offset"></select>
           </label>
@@ -111,7 +126,7 @@ function skyForm() {
           <button class="sky-submit" type="submit">${icon(Telescope, 18)} Reconstruct sky</button>
           <p class="sky-private">${icon(LockKeyhole, 14)} Your location stays in this browser.</p>
         </form>
-        <section class="sky-output sky-panel" aria-label="Reconstructed sky"></section>
+        <section class="sky-output sky-panel" aria-label="Reconstructed sky"><div class="sky-playback" hidden></div><div class="sky-display"></div></section>
         <section class="sky-events sky-panel" aria-label="Events around this time"></section>
       </div>
       <footer class="sky-notes">
@@ -146,16 +161,16 @@ function possiblePlanet(sky: Sky) {
   const direction = compass[Math.round(azimuth / 45) % 8]
   return `<div class="sky-tip">${icon(Sparkles, 17)}
     <p>A steady light toward the ${direction} could match <strong>${name}</strong>, ${Math.round(altitude)}° above the horizon.
-    Step forward 30 minutes to see how its position changes.</p></div>`
+    Step through time to see how its position changes.</p></div>`
 }
 
-async function compare(el: HTMLElement, location: Location, instant: Date) {
+async function compare(el: HTMLElement, location: Location, start: number, end: number) {
   el.innerHTML = '<p role="status">Checking local catalogs…</p>'
   try {
     const [events, file] = await Promise.all([loadEvents(), catalog()])
-    const matches = compareEvents(events, location, instant.valueOf())
-    const from = new Date(instant.valueOf() - 3600000).toISOString().slice(0, 16)
-    const to = new Date(instant.valueOf() + 3600000).toISOString().slice(0, 16)
+    const matches = compareEvents(events, location, start, end)
+    const from = new Date(start - 3600000).toISOString().slice(0, 16)
+    const to = new Date(end + 3600000).toISOString().slice(0, 16)
     const coverage = [
       { title: 'Launches', rows: file.launches },
       { title: 'Fireballs', rows: file.fireballs },
@@ -174,20 +189,25 @@ async function compare(el: HTMLElement, location: Location, instant: Date) {
     const status =
       outside.length === 2
         ? 'The sky calculation still works. Neither catalog covers this time.'
-        : 'Within 1 hour and 1,500 km of your observation. Both catalogs have gaps.'
+        : start === end
+          ? 'Within 1 hour and 1,500 km of your observation. Both catalogs have gaps.'
+          : 'Checked the full window plus one hour on either side, within 1,500 km. Both catalogs have gaps.'
     el.innerHTML = `<div class="sky-events-top"><div>
         <h2>${title}</h2><p>${status}</p>
       </div><span>Updated ${dateText(file.updated, true)}</span></div>
       ${matches
         .map((ev) => {
           const diff = Math.abs(Math.round(ev.minutes))
-          const offset =
-            diff === 0 ? 'Same minute' : diff + ' min ' + (ev.minutes < 0 ? 'earlier' : 'later')
+          const offset = ev.inside
+            ? start === end
+              ? 'Same minute'
+              : 'Inside window'
+            : diff + ' min ' + (ev.minutes < 0 ? 'earlier' : 'later')
           const eventLabel = ev.type === 'Launch' ? 'launch site' : 'peak brightness'
           return `<article class="sky-event">
           <div class="sky-event-icon">${icon(ev.type === 'Launch' ? Rocket : Sparkles, 20)}</div>
           <div><h3>${esc(ev.name)}</h3>
-            <p>${offset} · ${Math.round(ev.km).toLocaleString('en-US')} km to ${eventLabel} · ${dateText(ev.date, true)} ${ev.time} UTC</p>
+            <p>${offset} · ${localTime(Date.parse(ev.date + 'T' + ev.time + ':00Z'), location.zone).time} local · ${Math.round(ev.km).toLocaleString('en-US')} km to ${eventLabel} · ${dateText(ev.date, true)} ${ev.time} UTC</p>
           </div>${link(ev.url, ev.type === 'Launch' ? 'GCAT' : 'NASA')}
         </article>`
         })
@@ -207,13 +227,15 @@ export function mountSky(el: HTMLElement, preset?: Preset) {
   const city = input('city'),
     date = input('date'),
     time = input('time'),
+    end = input('end'),
     lat = input('lat'),
     lon = input('lon')
   const zone = $<HTMLSelectElement>('#sky-zone', el)
   const fold = $<HTMLSelectElement>('#sky-offset', el)
   const error = $('.sky-error', el),
     options = $('#sky-options', el)
-  const output = $('.sky-output', el),
+  const output = $('.sky-display', el),
+    playback = $('.sky-playback', el),
     events = $('.sky-events', el)
   let manual = false
   const initial = preset ?? example
@@ -257,6 +279,8 @@ export function mountSky(el: HTMLElement, preset?: Preset) {
 
   function resetFold() {
     for (const button of all<HTMLButtonElement>('[data-min]', output)) button.disabled = true
+    playback.hidden = true
+    $('.sky-output', el).querySelector('.sky-motion')?.remove()
     error.textContent = ''
     fold.parentElement!.hidden = true
     fold.required = false
@@ -314,6 +338,21 @@ export function mountSky(el: HTMLElement, preset?: Preset) {
     }
   }
 
+  function showEnd(active: boolean) {
+    $('label[for="sky-date"]', form).textContent = active
+      ? 'Local start date and time'
+      : 'Local date and time'
+    end.disabled = end.parentElement!.hidden = $('.sky-end small', form).hidden = !active
+    const toggle = $('.sky-end button', form)
+    toggle.setAttribute('aria-expanded', String(active))
+    toggle.textContent = active ? '− Remove end time' : '+ Add an end time'
+    resetFold()
+  }
+  $('.sky-end button', form).onclick = () => {
+    showEnd(end.disabled)
+    if (!end.disabled) end.focus()
+  }
+
   function reconstruct(move = false, occurrence?: number) {
     if (!manual && !selected && choices.length) choose(choices[Math.max(0, active)])
     if (!form.reportValidity()) return
@@ -329,6 +368,24 @@ export function mountSky(el: HTMLElement, preset?: Preset) {
       zone: zone.value,
     }
     try {
+      const sameReport =
+        preset &&
+        !manual &&
+        city.value === preset.place &&
+        zone.value === preset.zone &&
+        date.value === preset.date
+      const reported =
+        sameReport &&
+        preset.window?.start === time.value &&
+        preset.window?.end === end.value &&
+        !end.disabled
+          ? preset.window
+          : undefined
+      const separate =
+        sameReport && end.disabled && preset.times?.includes(time.value) ? preset.times : undefined
+      const span = end.disabled
+        ? undefined
+        : resolveWindow(date.value, time.value, end.value, location.zone, reported?.anchor)
       const times = timesFor(date.value, time.value, location.zone)
       if (!times.length) {
         error.textContent = 'Clocks skipped this local time. Choose an earlier or later time.'
@@ -347,27 +404,76 @@ export function mountSky(el: HTMLElement, preset?: Preset) {
         }
         fold.value = String(occurrence)
       }
-      const moment = times[Number(fold.value)]
-      const instant = new Date(moment.epochMilliseconds)
-      const sky = calculateSky(location, instant)
-      const isExample =
-        !preset &&
-        city.value === example.place &&
-        !manual &&
-        date.value === example.date &&
-        time.value === example.time &&
-        zone.value === example.zone
-      error.textContent = ''
-      output.innerHTML = `
+      const initialMoment = span?.focus ?? times[Number(fold.value)]
+      const step = span ? 1 : 30
+      const sliderMarkup = span
+        ? `
+         <div class="sky-window-heading"><strong>${reported ? (reported.kind === 'observed' ? 'Reported' : 'Estimated') : 'Selected'} window</strong>
+         <span>${span.duration} min</span></div>
+         <input type="range" aria-label="Observation minute" min="0" max="${span.duration}" step="1">
+         <div class="sky-jumps"><button data-jump="0">${time.value}</button>
+         ${reported?.anchor ? `<button data-jump="${span.from.until(span.focus).total('minutes')}">${esc(reported.label ?? 'Evidence')} · ${reported.anchor}</button>` : ''}
+         <button data-jump="${span.duration}">${end.value}${end.value < time.value ? ' +1d' : ''}</button></div>`
+        : ''
+      const splitMarkup = separate
+        ? `<div class="sky-split">Separate sightings ${separate.map((t) => `<button data-clock="${t}" aria-pressed="${time.value === t}">${t}</button>`).join('')}</div>`
+        : ''
+      const explanation =
+        sameReport && (reported || separate || (end.disabled && preset.time === time.value))
+          ? preset.timeBasis
+          : ''
+      playback.innerHTML =
+        sliderMarkup +
+        splitMarkup +
+        (explanation ? `<p>${esc(explanation)}</p>` : '') +
+        (sameReport && preset.locationBasis ? `<p>${esc(preset.locationBasis)}</p>` : '')
+      playback.hidden = !playback.innerHTML
+      const slider = playback.querySelector<HTMLInputElement>('input')
+      if (span && slider) {
+        slider.oninput = () => renderMoment(span.from.add({ minutes: Number(slider.value) }))
+        for (const b of all('[data-jump]', playback))
+          b.onclick = () => renderMoment(span.from.add({ minutes: Number(b.dataset.jump) }))
+      }
+      for (const b of all('[data-clock]', playback))
+        b.onclick = () => {
+          time.value = b.dataset.clock!
+          resetFold()
+          reconstruct()
+          $(`[data-clock="${time.value}"]`, playback).focus({ preventScroll: true })
+        }
+      function renderMoment(moment: typeof initialMoment) {
+        const currentDate = moment.toPlainDate().toString()
+        const currentClock = moment.toPlainTime().toString({ smallestUnit: 'minute' })
+        if (span && slider) {
+          slider.value = String(span.from.until(moment).total('minutes'))
+          slider.setAttribute(
+            'aria-valuetext',
+            currentDate + ' ' + currentClock + ' UTC' + moment.offset,
+          )
+          for (const b of all('[data-jump]', playback))
+            b.setAttribute('aria-pressed', String(slider.value === b.dataset.jump))
+        }
+        const instant = new Date(moment.epochMilliseconds)
+        const sky = calculateSky(location, instant)
+        const isExample =
+          !span &&
+          !preset &&
+          city.value === example.place &&
+          !manual &&
+          date.value === example.date &&
+          time.value === example.time &&
+          zone.value === example.zone
+        error.textContent = ''
+        output.innerHTML = `
         <div class="sky-output-top">
           <div aria-live="polite">
             <h2>${esc(location.place)}${isExample ? ' <span class="sky-example">Example</span>' : ''}</h2>
-            <p>${dateText(date.value)} · ${esc(time.value)} <span>UTC${moment.offset}</span></p>
+            <p>${dateText(currentDate)} · ${esc(currentClock)} <span>UTC${moment.offset}</span></p>
           </div>
           <div class="sky-step">
-            <button type="button" data-min="-30" aria-label="Back 30 minutes">${icon(ArrowLeft, 16)}</button>
-            <span>30 min</span>
-            <button type="button" data-min="30" aria-label="Forward 30 minutes">${icon(ArrowRight, 16)}</button>
+            <button type="button" data-min="-${step}" aria-label="Back ${step} min${span ? 'ute' : 'utes'}" ${span && moment.equals(span.from) ? 'disabled' : ''}>${icon(ArrowLeft, 16)}</button>
+            <span>${step} min</span>
+            <button type="button" data-min="${step}" aria-label="Forward ${step} min${span ? 'ute' : 'utes'}" ${span && moment.equals(span.to) ? 'disabled' : ''}>${icon(ArrowRight, 16)}</button>
           </div>
         </div>
         <div class="sky-viz">
@@ -381,32 +487,64 @@ export function mountSky(el: HTMLElement, preset?: Preset) {
           </div>
         </div>
         ${possiblePlanet(sky)}`
-      const canvas = $<HTMLCanvasElement>('canvas', output)
-      drawChart(canvas, sky, instant, [])
-      void starChart()
-        .then((file) => drawChart(canvas, sky, instant, file.stars))
-        .catch(() => {
-          $('.sky-legend', output).insertAdjacentHTML('beforeend', '<p>Star catalog unavailable.</p>')
-        })
-      for (const button of all('[data-min]', output)) {
-        button.onclick = () => {
-          const next = moment.add({ minutes: Number(button.dataset.min) })
-          resetFold()
-          date.value = next.toPlainDate().toString()
-          time.value = next.toPlainTime().toString({ smallestUnit: 'minute' })
-          const choices = timesFor(date.value, time.value, location.zone)
-          reconstruct(false, choices[0]?.equals(next) ? 0 : 1)
-          $<HTMLButtonElement>(`[data-min="${button.dataset.min}"]`, output)?.focus({
-            preventScroll: true,
+        const canvas = $<HTMLCanvasElement>('canvas', output)
+        drawChart(canvas, sky, instant, [])
+        void starChart()
+          .then((file) => drawChart(canvas, sky, instant, file.stars))
+          .catch(() => {
+            $('.sky-legend', output).insertAdjacentHTML('beforeend', '<p>Star catalog unavailable.</p>')
           })
+        for (const button of all('[data-min]', output)) {
+          button.onclick = () => {
+            const next = moment.add({ minutes: Number(button.dataset.min) })
+            if (span) renderMoment(next)
+            else {
+              resetFold()
+              date.value = next.toPlainDate().toString()
+              time.value = next.toPlainTime().toString({ smallestUnit: 'minute' })
+              const choices = timesFor(date.value, time.value, location.zone)
+              reconstruct(false, choices[0]?.equals(next) ? 0 : 1)
+            }
+            $<HTMLButtonElement>(`[data-min="${button.dataset.min}"]`, output)?.focus({
+              preventScroll: true,
+            })
+          }
         }
+      }
+      renderMoment(initialMoment)
+      output.parentElement!.querySelector('.sky-motion')?.remove()
+      if (span) {
+        const panel = document.createElement('details')
+        panel.className = 'sky-motion'
+        panel.innerHTML = '<summary>Compare altitudes across the window</summary>'
+        panel.ontoggle = () => {
+          if (!panel.open || panel.querySelector('table')) return
+          const { step, bodies } = skyMotion(location, span)
+          panel.insertAdjacentHTML(
+            'beforeend',
+            `<table><thead><tr><th>Body</th><th>${time.value}</th><th>High</th><th>${end.value}</th></tr></thead>
+            <tbody>${bodies.map((b) => `<tr><th>${b.name}</th>${[b.start, b.highest, b.end].map((n) => `<td>${n.toFixed(1)}°</td>`).join('')}</tr>`).join('')}</tbody></table>
+            <p>Degrees above the horizon, sampled every ${step === 1 ? 'minute' : step + ' minutes'} including both endpoints. High shows the greatest sampled altitude. Negative values are below the horizon.</p>`,
+          )
+        }
+        output.after(panel)
       }
       const comparison = document.createElement('div')
       events.replaceChildren(comparison)
-      void compare(comparison, location, instant)
+      void compare(
+        comparison,
+        location,
+        (span?.from ?? initialMoment).epochMilliseconds,
+        (span?.to ?? initialMoment).epochMilliseconds,
+      )
       events.hidden = false
-      if (move && matchMedia('(max-width: 980px)').matches) output.scrollIntoView({ block: 'start' })
+      if (move && matchMedia('(max-width: 980px)').matches)
+        output.parentElement!.scrollIntoView({ block: 'start' })
     } catch (err) {
+      if (err instanceof RangeError) {
+        error.textContent = err.message
+        return
+      }
       error.textContent = 'Check your location, date, local time and time zone.'
       console.error(err)
     }
@@ -436,12 +574,14 @@ export function mountSky(el: HTMLElement, preset?: Preset) {
   }
   for (const control of all('[data-mode]', form))
     control.onclick = () => setMode(control.dataset.mode === 'coords')
-  for (const control of [lat, lon, date, time, city, zone]) control.addEventListener('input', resetFold)
+  for (const control of [lat, lon, date, time, end, city, zone])
+    control.addEventListener('input', resetFold)
   $('.sky-now', form).onclick = () => {
     if (!zone.value) {
       zone.reportValidity()
       return
     }
+    showEnd(false)
     const now = localTime(Date.now(), zone.value)
     date.value = now.date
     time.value = now.time
@@ -455,8 +595,12 @@ export function mountSky(el: HTMLElement, preset?: Preset) {
   choose(selected)
   setMode(!initial.zone)
   date.value = initial.date
-  time.value = initial.time
+  time.value = preset?.window?.start ?? initial.time
+  if (preset?.window) {
+    end.value = preset.window.end
+    showEnd(true)
+  }
   output.innerHTML = `<div class="sky-missing">${icon(Orbit, 40)}<p>Select a time zone to reconstruct this sky.</p></div>`
   events.hidden = true
-  if (initial.zone) reconstruct()
+  if (initial.zone) reconstruct(!!preset)
 }

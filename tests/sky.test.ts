@@ -11,6 +11,8 @@ import {
   localTime,
   normalized,
   timesFor,
+  resolveWindow,
+  skyMotion,
 } from '../src/sky-core.ts'
 
 function snapshot(name: string) {
@@ -83,4 +85,49 @@ test('The example compares a bright planet with the launch on the same evening',
   assert.equal(sky.brightest?.name, 'Venus')
   assert.ok(sky.brightest && sky.brightest.azimuth > 225 && sky.brightest.azimuth < 247.5)
   assert.match(compareEvents(events, location, time)[0].name, /Inspiration4/)
+})
+
+test('A window follows actual elapsed time past midnight and clock changes', () => {
+  const normal = resolveWindow('2023-08-30', '03:40', '04:20', 'America/Argentina/Buenos_Aires', '04:03')
+  assert.equal(normal.duration, 40)
+  assert.equal(normal.from.until(normal.focus).total('minutes'), 23)
+  const overnight = resolveWindow('2024-12-31', '23:59', '00:01', zone, '00:00')
+  assert.equal(overnight.focus.toPlainDate().toString(), '2025-01-01')
+  assert.equal(overnight.duration, 2)
+  const motion = skyMotion(observer, overnight)
+  assert.equal(motion.step, 1)
+  assert.equal(motion.bodies.length, 7)
+  assert.ok(motion.bodies.every((b) => b.highest >= b.start && b.highest >= b.end))
+  assert.equal(resolveWindow('2025-03-09', '01:50', '03:10', zone).duration, 20)
+  assert.equal(resolveWindow('2025-11-02', '00:50', '02:10', zone).duration, 140)
+  assert.throws(() => resolveWindow('2025-03-09', '01:50', '02:10', zone), /skipped/)
+  assert.throws(() => resolveWindow('2025-11-02', '01:15', '02:00', zone), /twice/)
+  assert.throws(() => resolveWindow('2025-11-02', '12:15', '12:15', zone), /different/)
+  assert.throws(() => resolveWindow('2025-11-02', '03:00', '04:00', zone, '04:50'), /outside/)
+})
+
+test('Compare once per event, including both endpoints and the wider hour on either side', () => {
+  const start = Date.parse('2025-01-01T23:58Z')
+  const sample = [-61, -60, 0, 1, 4, 64, 65].map((minute) => {
+    const iso = new Date(start + minute * 60000).toISOString()
+    return {
+      ...events[0],
+      date: iso.slice(0, 10),
+      time: iso.slice(11, 16),
+      name: String(minute),
+      lat: observer.lat,
+      lon: observer.lon,
+    }
+  })
+  const near = compareEvents(sample, observer, start, start + 4 * 60000)
+  assert.deepEqual(
+    near.map((r) => [r.name, r.minutes, r.inside]),
+    [
+      ['0', 0, true],
+      ['1', 0, true],
+      ['4', 0, true],
+      ['-60', -60, false],
+      ['64', 60, false],
+    ],
+  )
 })

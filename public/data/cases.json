@@ -101,6 +101,8 @@
     "title": "Across the Ash Plume",
     "source": "AARO",
     "place": "Mount Etna",
+    "contextOnly": true,
+    "locationBasis": "Landmark in the recording · Mount Etna. The camera position is unknown.",
     "region": "Sicily",
     "country": "Italy",
     "lat": 37.748,
