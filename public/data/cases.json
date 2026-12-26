@@ -181,7 +181,21 @@
     "summary": "A pilot flying east at 35,000 feet saw lights moving in different directions. One detail gave analysts a way to test the report. The lights were just left of Leo.",
     "evidence": "At about 3:50 a.m. local time the plane was near Gallup. Its altitude gave the pilot a more distant horizon than a person on the ground. Investigators accounted for that difference when reconstructing the view.",
     "assessment": "The patch of sky beside Leo coincided with the area where satellites could reflect sunlight toward the plane. AARO considered flares from Starlink and other satellites very likely. The report does not identify each satellite.",
-    "url": "https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/AARO_Satellite_Flaring_Paper_508_FINAL_04222025.pdf#page=14"
+    "url": "https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/AARO_Satellite_Flaring_Paper_508_FINAL_04222025.pdf#page=14",
+    "further": [
+      {
+        "label": "FAA · Corona",
+        "url": "https://catalog.archives.gov/medialz/electronic-records/rg-615/493468575/237UAP00119.pdf"
+      },
+      {
+        "label": "FAA · West of Gallup",
+        "url": "https://catalog.archives.gov/medialz/electronic-records/rg-615/493468575/237UAP00120.pdf"
+      },
+      {
+        "label": "FAA · Over Gallup",
+        "url": "https://catalog.archives.gov/medialz/electronic-records/rg-615/493468575/237UAP00121.pdf"
+      }
+    ]
   },
   {
     "id": "case-wewak",

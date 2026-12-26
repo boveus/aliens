@@ -10,6 +10,7 @@ export type Sighting = {
   times?: string[]
   locationBasis?: string
   timeBasis?: string
+  estimatedTime?: boolean
   contextOnly?: boolean
   evidenceUrl?: string
   original?: Sighting
@@ -142,7 +143,9 @@ export function matches(r: Sighting, text: string, f: Filters, words: string[]) 
       (f.access === 'related' && !!r.related?.length) ||
       (validTime(r) && (f.access === 'replay' || (f.access === 'window' && !!r.window)))) &&
     (!f.day || f.day === r.date) &&
-    words.every((w) => text.includes(w))
+    words.every((w) =>
+      /^(?:us|usa|u\.s\.(?:a\.?)?)$/.test(w) ? r.country === 'United States' : text.includes(w),
+    )
   )
 }
 export function frequencies(rows: Sighting[], key: (r: Sighting) => string) {

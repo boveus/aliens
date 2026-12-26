@@ -1,6 +1,6 @@
 # Observatory collections
 
-The archive includes 15,328 dated records and 12 featured investigations. It covers every year from 1942 through 2026. Of the 2,331 additions to the original two collections, 674 fall in 1970–1996 and 1,316 in 2010–2026. The early years remain particularly thin. Each year from 1943 through 1946 has only one record.
+The archive includes 15,646 dated records and 12 featured investigations. It covers every year from 1942 through 2026. The early years remain particularly thin. Each year from 1943 through 1946 has only one record. [US coverage after 1995](faa.md) now includes a mapped report in every year through 2026, with most of the records from 2021–24.
 
 | Collection and methods | Years with entries | Records | Map pins | Sky replay |
 | --- | --- | ---: | ---: | ---: |
@@ -8,13 +8,17 @@ The archive includes 15,328 dated records and 12 featured investigations. It cov
 | [UK Ministry of Defence](archive.md) | 1997–2009 | 2,722 | 2,012 | 1,809 |
 | [GEP](gep.md) | 68 years within 1942–2026 | 1,626 | 1,295 | 885 |
 | [Argentine Air Force](modern.md) | 2010–2025 | 402 | 293 | 51 |
+| [US FAA UAP reports](faa.md) | 2007 and 2009–2024 | 285 | 272 | 92 |
 | [Royal Australian Air Force](historical.md) | 1973 and 1974 | 229 | 188 | 162 |
 | [Spanish Air Force](spain.md) | 25 years within 1965–1995 | 53 | 32 | 0 |
+| [US aviation, interviews and local reporting](us-early.md) | 1996–2006 and 2008 | 14 | 14 | 4 |
 | [UK National Archives highlights](historical.md) | Selected years in 1989–1996 | 12 | 3 | 0 |
+| [Utah field interviews and FAA workbooks](us-federal.md) | 2009–2010 and 2019–2020 | 11 | 5 | 0 |
+| [US federal and community reports](us-recent.md) | 2025–2026 | 8 | 4 | 1 |
 | [International investigations](new-sources.md) | Selected years in 2014–2024 | 6 | 5 | 4 |
 | [Early accounts](#early-accounts) | 1943, 1944 and 1946 | 3 | 0 | 0 |
 | [Featured investigations](cases.md) | Selected years in 1942–2023 | 12 | 10 | 3 |
-| **All entries** | **85 years** | **15,340** | **9,668** | **2,923** |
+| **All entries** | **85 years** | **15,658** | **9,963** | **3,020** |
 
 These totals include [reviewed additions](review.md). For observations since 2010, 33 countries have a searchable report, 30 have a pin and 21 have at least one replay. A lake or airspace pin can give context without locating the observer.
 

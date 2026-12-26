@@ -6,7 +6,7 @@ import catalogs from '../src/catalogs.json' with { type: 'json' }
 import firstPins from '../scripts/reviews/countries.json' with { type: 'json' }
 import reviews from '../src/reviews.json' with { type: 'json' }
 import { applyReviews, coverageSince2010, locationBasis, type Suggestions } from '../src/review.ts'
-import { mapped, validTime, shapes, phenomena, type Sighting } from '../src/model.ts'
+import { mapped, validTime, year, shapes, phenomena, type Sighting } from '../src/model.ts'
 import { observationTimes, suggestions } from '../scripts/related.ts'
 
 const dir = process.env.ALIENS_DATA_DIR || 'public/data'
@@ -78,6 +78,15 @@ test('Pilot examples preserve ambiguity and distinguish separate clocks from con
   assert.equal(villa.original!.time, null)
   assert.equal(get('ciae-2020-162').window!.end, '01:34')
   assert.equal(rows.filter((r) => r.id.startsWith('bb-') && validTime(r)).length, 9)
+})
+
+test('US coverage after 1995 includes a map pin every year after applying location reviews', () => {
+  const us = rows.filter((r) => r.country === 'United States' && year(r) >= 1996)
+  const mappedYears = new Set(us.filter(mapped).map(year))
+  for (let y = 1996; y <= 2026; y++) assert.ok(mappedYears.has(y), String(y))
+  assert.ok(us.length >= 325)
+  assert.ok(us.filter(mapped).length >= 299)
+  assert.ok(us.filter(validTime).length >= 101)
 })
 
 test('Recent coverage counts each country once including contextual pins and featured cases', () => {

@@ -19,6 +19,7 @@ export const data = async <T>(path: string): Promise<T> => {
   return resp.json()
 }
 export function location(r: Sighting) {
+  if (!r.region && r.place.endsWith(' ' + r.country)) return r.place
   return [r.place, r.region || r.country].filter((v, i, a) => v && a.indexOf(v) === i).join(', ')
 }
 let timer = 0

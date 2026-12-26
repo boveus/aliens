@@ -1,6 +1,6 @@
 # Sightings review
 
-The baseline is [d25ac0d](https://github.com/boveus/aliens/tree/d25ac0dc29086653f23d3577cecd2a908e041894). Count one archive entry or featured case once, even when it has multiple clocks or sources. The [snapshot](../public/data/snapshot.json) records the current figures.
+The baseline is [d25ac0d](https://github.com/boveus/aliens/tree/d25ac0dc29086653f23d3577cecd2a908e041894). Count one archive entry or featured case once, even when it has multiple clocks or sources. The table describes the [pilot snapshot](https://github.com/boveus/aliens/blob/49946d1/public/data/snapshot.json). The [current source table](sources.md) also includes the later [US expansion](faa.md).
 
 | Measure | Before | Reviewed | Change |
 | --- | ---: | ---: | ---: |

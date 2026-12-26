@@ -266,3 +266,54 @@ test('Shapes describe geometry and can be combined with independent phenomena fi
   assert.equal(byId.get('mod-2005-02-55')?.shape, 'Unknown')
   assert.deepEqual(byId.get('mod-2005-02-55')?.phenomena, ['Light', 'Formation'])
 })
+
+test('US supplements preserve coarse dates and context pins', () => {
+  assert.equal(byId.get('us-asrs-346083')?.date, '1996-08')
+  assert.equal(byId.get('us-ohare-2006')?.window?.kind, 'estimated')
+  assert.equal(byId.get('dow-uap-d174-pair')?.date, '2009-07')
+  assert.equal(mapped(byId.get('dow-uap-d174-pair')!), false)
+  assert.equal(validTime(byId.get('faa-uas-20201226-rome')!), false)
+  assert.equal(byId.get('fbi-uap-pr007')?.date, '2026')
+  assert.equal(mapped(byId.get('fbi-uap-pr004')!), false)
+  assert.equal(validTime(byId.get('faa-uas-20250512-bos')!), false)
+  assert.ok(validTime(byId.get('alien-tavern-1')!))
+})
+
+test('FAA reports retain source files, conservative clocks and reviewed exclusions', () => {
+  const reports = archive.filter((r) => r.id.startsWith('faa-237uap'))
+  assert.ok(reports.length >= 285)
+  const files = new Set<string>()
+  const addFile = (url: string) => {
+    assert.match(
+      url,
+      /^https:\/\/catalog\.archives\.gov\/medialz\/electronic-records\/rg-615\/493468575\/237UAP\d{5}\.pdf$/,
+    )
+    assert.ok(!files.has(url), url)
+    files.add(url)
+  }
+  for (const r of reports) {
+    assert.equal(r.country, 'United States')
+    assert.equal(r.id, 'faa-' + r.reference!.toLowerCase())
+    assert.ok(r.note && r.timeBasis && r.url.endsWith('/' + r.reference + '.pdf'))
+    assert.doesNotMatch(r.note!, /@|\d{3}-\d{4}|\b[A-Z]{3}\d{2,}\b/)
+    addFile(r.url)
+    if (r.evidenceUrl?.endsWith('.pdf')) addFile(r.evidenceUrl)
+    if (r.time) assert.ok(r.estimatedTime && validTime(r) && /Estimated/.test(r.timeBasis!))
+  }
+  assert.ok(files.size >= 404)
+  const gallup = cases.find((r) => r.id === 'case-gallup')!.further!
+  for (const { url } of gallup) if (url.includes('493468575/')) addFile(url)
+  for (const code of [119, 120, 121]) assert.ok([...files].some((url) => url.endsWith(code + '.pdf')))
+  const report = (n: number) => byId.get('faa-237uap' + String(n).padStart(5, '0'))
+  for (const code of [11, 70, 119, 120, 121, 285, 298]) assert.equal(report(code), undefined)
+  assert.equal(report(1)?.date, '2007-02-20')
+  assert.equal(report(68)?.date, '2021-09-11')
+  assert.equal(report(73)?.date, '2021-11-26')
+  assert.equal(report(148)?.time, '04:07')
+  assert.ok(report(148)?.evidenceUrl?.endsWith('237UAP00447.pdf'))
+  assert.equal(report(293)?.date, '2023-08-26')
+  assert.equal(report(340)?.region, 'Tennessee')
+  assert.equal(report(340)?.time, null)
+  assert.equal(mapped(report(134)!), false)
+  assert.equal(mapped(report(203)!), false)
+})

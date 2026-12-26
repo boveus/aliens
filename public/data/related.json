@@ -53,6 +53,30 @@
       "reason": "Estimated locations 34 km apart · Times within 1 min · Shared features · horizontal row, sequential lights"
     }
   ],
+  "faa-237uap00213": [
+    {
+      "id": "faa-237uap00212",
+      "reason": "Same approximate location · Times within 2 min (estimated) · Shared features · circling"
+    }
+  ],
+  "faa-237uap00212": [
+    {
+      "id": "faa-237uap00213",
+      "reason": "Same approximate location · Times within 2 min (estimated) · Shared features · circling"
+    }
+  ],
+  "faa-237uap00142": [
+    {
+      "id": "faa-237uap00141",
+      "reason": "Estimated locations 6 km apart · Times within 5 min (estimated) · Shared features · white, red"
+    }
+  ],
+  "faa-237uap00141": [
+    {
+      "id": "faa-237uap00142",
+      "reason": "Estimated locations 6 km apart · Times within 5 min (estimated) · Shared features · white, red"
+    }
+  ],
   "mod-1999-01-54": [
     {
       "id": "mod-1999-01-52",

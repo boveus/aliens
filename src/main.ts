@@ -165,6 +165,7 @@ async function start() {
     start: min,
     end: max,
   }
+  const usSince1996 = { ...empty, country: 'United States', start: 1996 }
   const f: Filters = { ...empty }
   let current = 'explore'
   let group: Sighting[] | undefined, selected: Sighting | undefined
@@ -199,8 +200,9 @@ async function start() {
     },
     () => enabledEvents().map(year),
   )
-  const active = () =>
-    Object.keys(empty).some((k) => f[k as keyof Filters] !== empty[k as keyof Filters])
+  const sameFilters = (preset: Filters) =>
+    (Object.keys(empty) as (keyof Filters)[]).every((k) => f[k] === preset[k])
+  const active = () => !sameFilters(empty)
   function url(replace = true) {
     const p = new URLSearchParams()
     if (current !== 'explore') p.set('view', current)
@@ -236,10 +238,11 @@ async function start() {
     $('#mobile-filter').classList.toggle('active', active())
     const label = $<HTMLButtonElement>('#list-label')
     label.disabled = !group && !active()
+    label.title = group || label.disabled ? '' : 'Clear filters'
     label.innerHTML = group
       ? icon(ArrowLeft, 14) + ' All reports'
       : active()
-        ? 'Clear filters ' + icon(X, 12)
+        ? (sameFilters(usSince1996) ? 'US since 1996 ' : 'Clear filters ') + icon(X, 12)
         : 'All reports'
     $('.sort span').textContent = sort.selectedOptions[0].text
     $<HTMLButtonElement>('#random').disabled = !results.length
@@ -280,11 +283,14 @@ async function start() {
     atlas.focus()
   }
   function reset() {
+    setFilters(empty)
+  }
+  function setFilters(preset: Filters) {
     tl.stop(false)
     clearDetail()
     group = undefined
-    Object.assign(f, empty)
-    search.value = ''
+    Object.assign(f, preset)
+    search.value = f.q
     refresh(true)
   }
   function showSide(open = true) {
@@ -360,7 +366,7 @@ async function start() {
       .map(({ id, reason }) => {
         const match = byId.get(id)!
         return `<button data-related="${id}"><strong>${esc(placeName(match))} ${icon(ChevronRight, 15)}</strong>
-       <small>${esc(match.source)} · ${esc(match.reference ?? match.id)}<br>${dateText(match.date)} · ${match.time} local</small>
+       <small>${esc(match.source)} · ${esc(match.reference ?? match.id)}<br>${dateText(match.date)} · ${match.estimatedTime ? '≈ ' : ''}${match.time} local</small>
        <span>${esc(reason)}</span></button>`
       })
       .join('')
@@ -371,7 +377,7 @@ async function start() {
         <div class="kicker">${esc(r.source)}${r.reference ? ' · ' + esc(r.reference) : ''}</div>
         <h2>${esc(featured ? r.title : where)}</h2>
         ${featured ? `<p class="loc">${icon(MapPin, 15)} ${esc(where)}</p>` : ''}
-        <div class="metadata"><span>${icon(CalendarDays, 15)}${dateText(r.date)}</span>${r.time ? `<span>${icon(Clock3, 15)}${esc(clockLabel!)} local</span>` : ''}</div>
+        <div class="metadata"><span>${icon(CalendarDays, 15)}${dateText(r.date)}</span>${r.time ? `<span>${icon(Clock3, 15)}${r.estimatedTime ? '≈ ' : ''}${esc(clockLabel!)} local</span>` : ''}</div>
         <div class="shape-line">${glyph(primaryTag(r))}<div><strong>${r.shape === 'Unknown' ? 'Shape unspecified' : esc(tagLabel(r.shape))}</strong>
         ${tags ? '<div class="phenomena">' + tags + '</div>' : ''}<small>${esc(locationBasis(r))}</small></div></div>
         ${
@@ -462,7 +468,9 @@ async function start() {
     }
     modalShell(
       'Filter sightings',
-      `<form class="filter-form">${values('country')}${values('source')}
+      `<form class="filter-form">
+      <button type="button" id="us-since">${icon(MapPin, 16)}US sightings since 1996</button>
+      ${values('country')}${values('source')}
       <div class="years tag-filters">${values('shape')}${values('phenomenon')}</div>
       <small class="filter-hint">Shape describes an object. Phenomena describe what people saw or heard. Choose both to narrow the results.</small>
       <div class="years"><label>From year<input required type="number" name="start" min="${min}" max="${max}" value="${f.start}"></label>
@@ -478,6 +486,10 @@ async function start() {
       <label>Exact date<input name="day" type="date" min="${min}-01-01" max="${max}-12-31" value="${f.day}"></label>
       <div class="form-buttons"><button type="button" id="reset-filters">Reset all</button><button class="primary">Apply filters</button></div></form>`,
     )
+    $('#us-since').onclick = () => {
+      modal.close()
+      setFilters(usSince1996)
+    }
     $('#reset-filters').onclick = () => {
       modal.close()
       reset()

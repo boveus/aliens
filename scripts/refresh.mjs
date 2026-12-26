@@ -27,7 +27,7 @@ const { values: options } = parseArgs({
 const root = fileURLToPath(new URL('../', import.meta.url))
 const cache = join(root, '.cache')
 const published = join(root, 'public/data')
-const manual = ['early', 'international']
+const manual = ['early', 'international', 'us-early', 'us-federal', 'us-recent']
 const generated = catalogs.filter(({ name }) => !manual.includes(name))
 const files = [
   ...generated.flatMap(({ name, accounts }) => (accounts ? [name, accounts] : [name])),
@@ -157,7 +157,7 @@ function refresh(stage) {
   console.log(
     report
       .split('\n')
-      .filter((line) => /^(Omitted:|GEP )/.test(line))
+      .filter((line) => /^(Omitted:|GEP |FAA )/.test(line))
       .join('\n'),
   )
   console.log(

@@ -979,6 +979,17 @@ dialog::backdrop {
   gap: 18px;
   padding: 22px;
 }
+#us-since {
+  color: var(--accent);
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  justify-content: center;
+  min-height: 40px;
+}
+#us-since:hover {
+  background: #16332e;
+  border-color: var(--accent);
+}
 .filter-form label {
   display: grid;
   gap: 7px;

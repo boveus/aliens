@@ -50,8 +50,8 @@ export function coverageSince2010(rows: Sighting[]) {
 }
 
 export function locationBasis(r: Sighting) {
-  if (!mapped(r)) return 'Location unavailable on map'
   if (r.locationBasis) return r.locationBasis
+  if (!mapped(r)) return 'Location unavailable on map'
   if (r.id.startsWith('case-'))
     return 'Approximate area of the incident. The exact viewpoint may differ.'
   return 'Estimated town center from the named locality. The observer’s exact position is unknown.'

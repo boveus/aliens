@@ -88,7 +88,10 @@ export function suggestions(rows: Sighting[], accounts: Record<string, string>):
           ? 'Times overlap'
           : 'Same minute'
       const uncertain = [left, right].some(
-        (r) => r.window?.kind === 'estimated' || /assum|approx|estimat/i.test(r.timeBasis ?? ''),
+        (r) =>
+          r.estimatedTime ||
+          r.window?.kind === 'estimated' ||
+          /assum|approx|estimat/i.test(r.timeBasis ?? ''),
       )
       const reason = [
         location,
