@@ -27,7 +27,16 @@ const { values: options } = parseArgs({
 const root = fileURLToPath(new URL('../', import.meta.url))
 const cache = join(root, '.cache')
 const published = join(root, 'public/data')
-const manual = ['early', 'international', 'us-early', 'us-federal', 'us-recent']
+const manual = [
+  'early',
+  'international',
+  'us-early',
+  'us-federal',
+  'us-aviation',
+  'us-investigations',
+  'us-accounts',
+  'us-recent',
+]
 const generated = catalogs.filter(({ name }) => !manual.includes(name))
 const files = [
   ...generated.flatMap(({ name, accounts }) => (accounts ? [name, accounts] : [name])),

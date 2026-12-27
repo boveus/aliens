@@ -379,7 +379,7 @@ async function start() {
         ${featured ? `<p class="loc">${icon(MapPin, 15)} ${esc(where)}</p>` : ''}
         <div class="metadata"><span>${icon(CalendarDays, 15)}${dateText(r.date)}</span>${r.time ? `<span>${icon(Clock3, 15)}${r.estimatedTime ? '≈ ' : ''}${esc(clockLabel!)} local</span>` : ''}</div>
         <div class="shape-line">${glyph(primaryTag(r))}<div><strong>${r.shape === 'Unknown' ? 'Shape unspecified' : esc(tagLabel(r.shape))}</strong>
-        ${tags ? '<div class="phenomena">' + tags + '</div>' : ''}<small>${esc(locationBasis(r))}</small></div></div>
+        ${tags ? '<div class="phenomena">' + tags + '</div>' : ''}<small>${r.contextOnly ? 'Context pin · ' : ''}${esc(locationBasis(r))}</small></div></div>
         ${
           featured
             ? `<p class="summary">${esc(r.summary)}</p><h3>Evidence</h3><p>${esc(r.evidence)}</p><div class="artifacts"></div><h3>${esc(r.status)}</h3><p>${esc(r.assessment)}</p>`

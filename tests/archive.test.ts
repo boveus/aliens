@@ -279,6 +279,28 @@ test('US supplements preserve coarse dates and context pins', () => {
   assert.ok(validTime(byId.get('alien-tavern-1')!))
 })
 
+test('US additions for 1996–2020 retain references, partial dates and viewing precision', () => {
+  const batches = ['us-aviation', 'us-investigations', 'us-accounts']
+  const rows = batches.flatMap((key) => load<Sighting[]>(key))
+  assert.ok(rows.length >= 64)
+  for (const r of rows) {
+    assert.ok(
+      byId.has(r.id) && r.country === 'United States' && r.reference && r.note && r.timeBasis,
+      r.id,
+    )
+    assert.ok(year(r) >= 1996 && year(r) <= 2020, r.id)
+    if (mapped(r)) assert.ok(r.locationBasis, r.id)
+    if (r.contextOnly) assert.ok(mapped(r) && !validTime(r), r.id)
+  }
+  assert.equal(byId.get('us-asrs-795848')?.date, '2008-07')
+  assert.equal(byId.get('dow-uap-pr113')?.date, '1996')
+  assert.equal(byId.get('us-vbg-gate')?.shape, 'Unknown')
+  assert.equal(byId.get('us-vbg-flightline')?.date, '2003-10')
+  assert.equal(byId.get('us-az-overflight-2018')?.date, '2018-02-24')
+  const cudahy = byId.get('us-la-2020-12-27')!
+  assert.ok(cudahy.estimatedTime && validTime(cudahy))
+})
+
 test('FAA reports retain source files, conservative clocks and reviewed exclusions', () => {
   const reports = archive.filter((r) => r.id.startsWith('faa-237uap'))
   assert.ok(reports.length >= 285)
